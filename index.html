@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planilha de Estudo 2027</title>
+<meta name="claude:search" content="Planner de estudos para a prova de residência médica: cronograma de 52 semanas com tarefas por disciplina, checklist do dia, temas para revisar ordenados por pontos em risco, caderno de erros, questões extras, provas e simulados, horas de estudo e flashcards. Visual limpo em branco e grafite com destaque amarelo, como um painel de acompanhamento ou study tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6672,#9aa5b1);--line:light-dark(#e3e7eb,#2a323b);--card:light-dark(#f5f7f9,#171d23);--y:#ffd84a;--yi:#101418;--red:light-dark(#c8102e,#ff6b7a);--ok:light-dark(#1f7a5a,#5fd1a5);--band:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800}h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;min-height:44px;background:var(--ink);color:var(--bg);font-weight:700}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--ok);flex:none;margin:0}
+.mut{color:var(--mut)}.red{color:var(--red)}.ok{color:var(--ok)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#eef1f4;padding:22px 0 0}
+header .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.02em}
+header h1 b{background:var(--y);color:var(--yi);padding:0 .18em;border-radius:4px}
+header .sub{color:#9aa5b1;font-size:15px;margin-top:6px}
+#sync{font-size:13px;color:#9aa5b1}
+nav{display:flex;flex-wrap:wrap;gap:2px 2px;margin-top:18px}
+nav a{flex:0 1 auto;color:#c9d1d9;text-decoration:none;padding:11px 13px;font-weight:600;font-size:15px;border-radius:8px 8px 0 0;white-space:nowrap}
+nav a:hover{color:#fff;background:#1d242c}
+@media(max-width:820px){header{padding-bottom:14px}header .hr{align-items:flex-start}nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}nav a{border-radius:8px;background:#1d242c;text-align:center;padding:10px 8px;font-size:14px}nav a[aria-current]{background:var(--y);color:var(--yi)}}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="wrap">
+<div class="top"><div><h1>Residência <b>2027</b></h1><div class="sub">Planilha de estudo — Gabriel Dalchiavon · Extensivo Estratégia MED</div></div><div class="hr"><div id="pomo"><span class="pm-dot"></span><span data-pm>Foco</span><b data-pt>25:00</b><button type="button" data-pomo="toggle" data-pbtn>Iniciar</button></div><div id="sync">Carregando…</div></div></div>
+<nav id="nav"></nav>
+</div></header>
+<style>
+main.wrap{padding-top:28px;padding-bottom:64px}
+section+section{margin-top:32px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.box{background:var(--card);border-radius:12px;padding:18px}
+.hero{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:24px;align-items:stretch}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.slab{background:var(--y);color:var(--yi);border-radius:12px;padding:22px 26px;display:flex;flex-direction:column;justify-content:center}
+.slab .big{font-size:clamp(64px,11vw,112px);font-weight:800;line-height:.95;letter-spacing:-.03em}
+.slab .lab{font-weight:700;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{border-top:3px solid var(--ink);padding:10px 2px 4px}
+.kpi .v{font-size:30px;font-weight:800;line-height:1.1}
+.kpi .l{font-size:14px;color:var(--mut)}
+.diag{margin-top:14px;font-weight:700;font-size:17px}
+.note{background:var(--card);border-left:4px solid var(--y);padding:12px 16px;border-radius:6px;margin-bottom:20px}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{flex:1}
+.row .d{font-size:13px;color:var(--mut);font-weight:600}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--line);white-space:nowrap}
+.pill.warn{background:var(--red);color:#fff}.pill.good{background:var(--ok);color:var(--bg)}.pill.y{background:var(--y);color:var(--yi)}
+.chk{display:flex;gap:10px;flex-wrap:wrap}
+.chk button{flex:1 1 180px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.chk button.on{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:8px 8px;border-bottom:2px solid var(--ink)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.y{background:var(--y)}.bar i.r{background:var(--red)}.bar i.g{background:var(--ok)}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end;background:var(--card);padding:16px;border-radius:12px;margin-bottom:20px}
+form.add label,.fld{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+form.add .wide{grid-column:1/-1}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filters label{flex:1 1 180px}
+.week{margin-bottom:22px}
+.week>h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.task{border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}.task>input{margin-top:13px}.task>details{flex:1}.task.sim{display:block}
+.task summary{display:flex;gap:12px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}
+.task summary::-webkit-details-marker{display:none}
+.task .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;padding:4px 0 16px}
+.task .f .wide{grid-column:1/-1}
+.task.sim{background:var(--card);border-radius:8px;padding:0 10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.wk{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--ink);position:relative}
+.wk i{flex:1;background:var(--ink);min-height:1px;border-radius:2px 2px 0 0}
+.wk i.lo{background:var(--red)}
+.wk .meta{position:absolute;left:0;right:0;border-top:2px dashed var(--y)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+header .hr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#pomo{display:flex;align-items:center;gap:10px;background:#1d242c;border-radius:10px;padding:6px 6px 6px 14px;font-size:14px;color:#c9d1d9}
+#pomo b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+#pomo button{min-height:36px;padding:6px 12px;background:var(--y);color:var(--yi)}
+.pm-dot{width:10px;height:10px;border-radius:50%;background:#5b6672}
+#pomo.run .pm-dot{background:var(--y)}#pomo.run[data-mode=b] .pm-dot,#pomo.run[data-mode=l] .pm-dot{background:#5fd1a5}
+.top3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.2fr);gap:20px}
+@media(max-width:980px){.top3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.top3 .k2{grid-column:1/-1}}
+@media(max-width:640px){.top3{grid-template-columns:minmax(0,1fr)}}
+.slab-sub{margin-top:14px;font-weight:600}.slab-bar{height:8px;background:rgba(16,20,24,.18);border-radius:99px;margin-top:6px;overflow:hidden}.slab-bar i{display:block;height:100%;background:var(--yi)}
+.pomo-card{background:var(--band);color:#eef1f4;border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.pomo-card .pm-mode{font-weight:700;color:var(--y)}.pomo-card[data-mode=b] .pm-mode,.pomo-card[data-mode=l] .pm-mode{color:#5fd1a5}
+.pm-time{font-size:clamp(52px,7vw,72px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pm-bar{height:6px;background:#2a323b;border-radius:99px;overflow:hidden}.pm-bar i{display:block;height:100%;width:0;background:var(--y)}
+.pomo-card[data-mode=b] .pm-bar i,.pomo-card[data-mode=l] .pm-bar i{background:#5fd1a5}
+.pm-btns{display:flex;gap:8px;flex-wrap:wrap}.pm-btns button{background:var(--y);color:var(--yi)}.pm-btns button.ghost{background:transparent;color:#eef1f4;border-color:#3a434d}
+.pomo-card .fld{color:#9aa5b1}.pomo-card select{background:#1d242c;color:#eef1f4;border-color:#3a434d}.pomo-card .mut{color:#9aa5b1}
+.k2{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.heat{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:4px}
+@media(max-width:700px){.heat{grid-template-columns:repeat(13,minmax(0,1fr))}}
+.hc{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink);text-decoration:none;border:2px solid transparent;min-height:24px}
+.hc.late{border-color:var(--red)}.hc.now{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
+.axis{margin-top:6px;gap:12px;flex-wrap:wrap}
+table.grid td{vertical-align:middle;padding:4px 6px}table.grid th{padding:6px}
+table.grid tr.dn td.as,table.grid tr.dn td:nth-child(2){color:var(--mut)}
+table.grid.wide{min-width:1150px}
+td.as{min-width:240px}
+.cell{min-height:40px;width:72px;padding:6px 8px;text-align:right;border-color:transparent;background:var(--card);font-variant-numeric:tabular-nums}
+.cell:hover{border-color:var(--line)}.cell:focus{border-color:var(--ink);background:var(--bg)}
+.cell.dt{width:150px;text-align:left}.cell.tx{width:200px;text-align:left}
+tr.wsep td{background:var(--card);padding:10px 8px;border-bottom:2px solid var(--ink)}
+tr.simrow td{background:var(--card)}
+.inl{display:inline-flex;gap:6px;align-items:center;margin-left:10px;font-size:14px}.inl input{width:20px;height:20px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips button,.sm{min-height:36px;padding:6px 10px;font-size:14px;font-weight:600}
+form.add.tight{padding:10px;gap:8px;margin:10px 0}
+form.add .wide2{grid-column:span 2}
+@media(max-width:520px){form.add .wide2{grid-column:1/-1}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;display:none;z-index:9;max-width:90vw}
+.sfg input{min-width:58px;padding:6px;text-align:right}
+.seg{display:flex;gap:6px;margin-bottom:16px}
+</style>
+<main class="wrap" id="main"><p class="mut">Carregando a planilha…</p></main>
+<div id="toast" role="status"></div>
+<script>
+const D={"T":[[1,"Cardiologia","Semiologia Cardíaca",0],[1,"Cirurgia","Trauma - Avaliação Inicial, Vias Aéreas e Trauma Torácico",1],[1,"Psiquiatria","Psicopatologia",0],[1,"Dermato","Histologia e Fisiologia da Pele e Lesões Elementares",0],[1,"Medicina Legal","Introdução à Medicina Legal, Perícias e Documentos Médico-Legais (atestado, relatório, parecer, declaração de óbito)",5],[1,"Gastro","Anatomofisiologia Gástrica, Gastrites, Gastroparesia e Dispepsia Funcional",0],[2,"Endocrino","Introdução ao Diabetes Mellitus",0],[2,"Cardiologia","Eletrocardiograma",0],[2,"Nefrologia","Lesão Renal Aguda (LRA)",0],[2,"Neuro","Anatomia, Fisiologia e Semiologia Neurológica",0],[2,"Cirurgia","Trauma - Choque",1],[2,"Infectologia","Antibióticos",0],[3,"Ortopedia","Conceitos Básicos do Trauma Ortopédico",1],[3,"Psiquiatria","Psicofarmacologia",0],[3,"Cardiologia","Hipertensão Arterial Sistêmica (Parte 1): Diagnóstico, Classificação, Avaliação Clínico-laboratorial e Estratificação de Risco Cardiovascular",0],[3,"Dermato","Dermatoses Infecciosas",0],[3,"Medicina Legal","Antropologia Forense e Identificação (identidade, métodos de identificação, DNA, odontologia legal)",5],[3,"Cirurgia","Trauma Abdominal e Pélvico",1],[4,"Gastro","Doença Ulcerosa Péptica, Inibidores de Bomba de Prótons (IBP) e Helicobacter Pylori",0],[4,"Pneumo","Introdução a Pneumologia",0],[4,"Cardiologia","Hipertensão Arterial Sistêmica (Parte 2): Tratamento",0],[4,"Ginecologia","Anatomia e Embriologia do Trato Genital Feminino",3],[4,"Psiquiatria","Transtornos do Humor",0],[4,"Dermato","Piodermites",0],[5,"Cirurgia","Trauma Populações Especiais (Pediátrico, Gestante e Idosos)",1],[5,"Cardiologia","Hipertensão Arterial Sistêmica (Parte 3): Secundária e Crise Hipertensiva",0],[5,"Medicina Legal","Traumatologia Forense I - Lesões por Energia Mecânica (instrumentos cortantes, perfurantes, contundentes e mistos)",5],[5,"Gastro","Hemorragia Digestiva Alta Não Varicosa",0],[5,"Endocrino","Diabetes Mellitus Tipo 2",0],[5,"Nefrologia","Análise da Gasometria Arterial",0],[6,"Cardiologia","Insuficiência Cardíaca (Parte 1): Classificação, Fisiopatologia, Diagnóstico e Exames Complementares",0],[6,"Psiquiatria","Transtornos de Ansiedade",0],[6,"Cirurgia","Trauma de Face e Cervical",1],[6,"Neuro","Coma e Alterações da Consciência",0],[6,"Infectologia","Sepse",0],[6,"Dermato","Hanseníase",0],[7,"Ortopedia","Fraturas e Luxações",1],[7,"Cardiologia","Insuficiência Cardíaca (Parte 2): Tratamento",0],[7,"Medicina Legal","Traumatologia Forense II - Lesões por Projéteis de Arma de Fogo",5],[7,"Cirurgia","Trauma Vascular de Extremidades e Musculoesquelético",1],[7,"Psiquiatria","Transtornos Psicóticos",0],[7,"Gastro","Anatomia e Fisiologia do Pâncreas e Neoplasias Pancreáticas",0],[8,"Cardiologia","Insuficiência Cardíaca Aguda",0],[8,"Dermato","Dermatoses Eczematosas",0],[8,"Cirurgia","Queimaduras e Trauma Elétrico",1],[8,"Medicina Legal","Traumatologia Forense III - Energias Físicas, Químicas e Físico-Químicas (queimaduras, eletricidade, asfixias)",5],[8,"Cardiologia","Dislipidemia e Estratificação de Risco Cardiovascular",0],[8,"Psiquiatria","TOC, Transtornos Somáticos, Dissociativos e Relacionados ao Estresse",0],[9,"Pneumo","Tromboembolismo Pulmonar (TEP)",0],[9,"Ginecologia","Ciclo Menstrual",3],[9,"Endocrino","Diabetes Mellitus - Insulinoterapia e Cirurgia Metabólica",0],[9,"Nefrologia","Distúrbios Ácido-Básicos",0],[9,"Neuro","Epilepsias",0],[9,"Cardiologia","Doença Arterial Coronariana Estável (DAC Estável)",0],[10,"Cirurgia","Urgências Abdominais - Abdome Agudo",1],[10,"Dermato","Farmacodermias",0],[10,"Gastro","Pancreatite Aguda e Crônica (Pancreatites)",0],[10,"Infectologia","Meningites (Infecções do Sistema Nervoso Central)",0],[10,"Ortopedia","Fratura Exposta",1],[10,"Psiquiatria","Transtornos de Personalidade",0],[11,"Cardiologia","SCASSST - Síndrome Coronária Aguda Sem Supra do Segmento ST",0],[11,"Medicina Legal","Lesão Corporal: classificação penal (leve, grave, gravíssima) e exame de corpo de delito",5],[11,"Cirurgia","Abdome Agudo Inflamatório - Apendicite Aguda",1],[11,"Dermato","Dermatoses Papuloescamosas",0],[11,"Cardiologia","IAMCSSST (Infarto Agudo do Miocárdio com Supradesnivelamento de Segmento ST)",0],[11,"Hepato","Introdução a Hepatologia",0],[12,"Psiquiatria","Transtornos Alimentares",0],[12,"Cirurgia","Abdome Agudo Inflamatório - Colecistite e Colangite Aguda",1],[12,"Medicina Legal","Tanatologia Forense (diagnóstico de morte, fenômenos cadavéricos, cronotanatognose, necropsia)",5],[12,"Cardiologia","Fibrilação e Flutter Atrial",0],[12,"Endocrino","Diabetes Mellitus - Complicações Agudas",0],[12,"Dermato","Dermatoses Vesicobolhosas",0],[13,"Nefrologia","Distúrbios do Potássio",0],[13,"Neuro","Acidentes Vasculares Cerebrais",0],[13,"Cirurgia","Abdome Agudo Inflamatório - Diverticulite Aguda",1],[13,"Infectologia","Neutropenia Febril e Febre de Origem Indeterminada",0],[13,"Cardiologia","Taquiarritmias",0],[13,"Psiquiatria","Dependência Química",0],[14,"Ortopedia","Complicações do Trauma Ortopédico",1],[14,"Hepato","Cirrose Hepática",0],[14,"Medicina Legal","Sexologia Forense (crimes contra a dignidade sexual, gravidez, aborto, infanticídio)",5],[14,"Cardiologia","Bradiarritmias",0],[14,"Cirurgia","Abdome Agudo Perfurativo",1],[14,"Dermato","Síndromes Verrucosas",0],[15,"Psiquiatria","Intoxicações Exógenas",0],[15,"Pneumo","Pneumologia Intensiva",0],[15,"Cardiologia","Parada Cardiorrespiratória (PCR)",0],[15,"Ginecologia","Abdome Agudo em Ginecologia",3],[15,"Gastro","Hemorragia Digestiva Alta Varicosa",0],[15,"Cirurgia","Abdome Agudo Obstrutivo",1],[16,"Medicina Legal","Toxicologia Forense (embriaguez, drogas de abuso, envenenamentos)",5],[16,"Dermato","Oncologia Cutânea (Câncer de Pele)",0],[16,"Cardiologia","Síncope",0],[16,"Psiquiatria","Psiquiatria Infantil",0],[16,"Endocrino","Diabetes Mellitus - Hiperglicemia Hospitalar",0],[16,"Nefrologia","Distúrbios do Sódio - Disnatremias",0],[17,"Cirurgia","Abdome Agudo Vascular",1],[17,"Neuro","Traumatismo Cranioencefálico",0],[17,"Infectologia","Animais Peçonhentos",0],[17,"Cardiologia","Síndromes Aórticas Agudas",0],[17,"Ortopedia","Politrauma Ortopédico",1],[17,"Gastro","Hemorragia Digestiva Baixa",0],[18,"Medicina Legal","Psicopatologia Forense (imputabilidade, semi-imputabilidade, capacidade civil, interdição)",5],[18,"Dermato","Miscelânea",0],[18,"Psiquiatria","Psiquiatria Social e Reforma Psiquiátrica",0],[18,"Cirurgia","Abdome Agudo Hemorrágico",1],[18,"Cardiologia","Choque",0],[18,"Pediatria","Imunizações",2],[19,"Preventiva","História do SUS",4],[19,"Obstetrícia","Modificações Fisiológicas da Gestação",3],[19,"Pediatria","Aleitamento Materno",2],[19,"Gastro","Disfagia, Alterações Estruturais e Distúrbios da Motilidade do Esôfago",0],[19,"Pediatria","Crescimento",2],[19,"Preventiva","Princípios e Diretrizes do SUS",4],[20,"Obstetrícia","Pré-Natal",3],[20,"Nefrologia","Doença Renal Crônica (DRC) - Parte I",0],[20,"Pediatria","Puberdade",2],[20,"Ginecologia","Miomatose Uterina",3],[20,"Infectologia","Tuberculose",0],[20,"Pediatria","Diagnóstico Nutricional",2],[21,"Preventiva","Marcos legais do Sistema Único de Saúde",4],[21,"Obstetrícia","Bacia Obstétrica, Pelvimetria e Estática Fetal",3],[21,"Pediatria","Desenvolvimento Neuropsicomotor",2],[21,"Ginecologia","Adenomiose",3],[21,"Infectologia","Leptospirose",0],[21,"Gastro","Doença do Refluxo Gastroesofágico, Esofagites Não-Pépticas e Ingestão de Corpo Estranho",0],[22,"Pediatria","Deficiências Vitamínicas e Profilaxias",2],[22,"Preventiva","Financiamento em Saúde",4],[22,"Ginecologia","Endometriose",3],[22,"Obstetrícia","Mecanismo de Parto e Fases Clínicas do Parto",3],[22,"Pediatria","Cuidados Neonatais",2],[22,"Infectologia","Malária",0],[23,"Nefrologia","Doença Renal Crônica (DRC) - Parte II",0],[23,"Pediatria","Reanimação Neonatal",2],[23,"Preventiva","Processos de Descentralização e Regionalização do SUS",4],[23,"Ginecologia","Pólipos Uterinos",3],[23,"Obstetrícia","Partograma e Distocias",3],[23,"Pediatria","Distúrbios Respiratórios do Período Neonatal",2],[24,"Infectologia","Síndrome Febril Íctero-Hemorrágica",0],[24,"Endocrino","Diabetes Mellitus - Complicações Crônicas",0],[24,"Reumato","Introdução à Reumatologia",0],[24,"Pediatria","Distúrbios Metabólicos Neonatais",2],[24,"Preventiva","Atenção Primária à Saúde",4],[24,"Ginecologia","Dor Pélvica Crônica e Dismenorreia",3],[25,"Obstetrícia","Assistência ao Parto",3],[25,"Obstetrícia","Infecções Congênitas na Gestação",3],[25,"Pediatria","Infecções Congênitas",2],[25,"Pediatria","Icterícia e Sepse Neonatal",2],[25,"Preventiva","Políticas de Saúde",4],[25,"Obstetrícia","Parto Vaginal Operatório",3],[26,"Neuro","Cefaleias",0],[26,"Pediatria","Síndromes Genéticas, Erros Inatos do Metabolismo e da Imunidade",2],[26,"Ginecologia","Assistência à Vítima de Violência Sexual",3],[26,"Infectologia","HIV",0],[26,"Endocrino","Perioperatório - Controle Glicêmico e Manejo dos Glicocorticóides",0],[26,"Infectologia","Pneumonias Bacterianas",0],[27,"Pediatria","Pneumonias na Infância",2],[27,"Preventiva","Medicina de Família e Comunidade",4],[27,"Obstetrícia","Indução do Parto e Pós-Datismo",3],[27,"Pneumo","Derrame Pleural",0],[27,"Pediatria","Bronquiolite",2],[27,"Cirurgia","Medicina Perioperatória",1],[28,"Ginecologia","Sangramento Uterino Anormal",3],[28,"Infectologia","Endocardite Bacteriana - Endocardite Infecciosa",0],[28,"Endocrino","Tireoide - Fisiologia, Semiologia e Avaliação Diagnóstica",0],[28,"Nefrologia","Infecção do Trato Urinário",0],[28,"Pediatria","Coqueluche",2],[28,"Cirurgia","Resposta Endócrino-Metabólica ao Trauma",1],[29,"Preventiva","Saúde do Idoso",4],[29,"Ginecologia","Amenorreia",3],[29,"Obstetrícia","Hemorragia Pós-Parto",3],[29,"Pneumo","Asma",0],[29,"Pediatria","Asma",2],[29,"Cirurgia","Nutrição em Cirurgia e Aceleração da Recuperação Pós-Operatória",1],[30,"Infectologia","Arboviroses (Dengue, Chikungunya e Zika)",0],[30,"Endocrino","Tireoide - Hipotireoidismo",0],[30,"Neuro","Demências",0],[30,"Pediatria","Fibrose Cística",2],[30,"Cirurgia","Complicações Pós-Operatórias",1],[30,"Preventiva","Ética Médica",4],[31,"Ginecologia","Síndrome dos Ovários Policísticos",3],[31,"Obstetrícia","Infecção Puerperal",3],[31,"Pediatria","Doenças Exantemáticas",2],[31,"Cirurgia","Cicatrização de Feridas",1],[31,"Endocrino","Tireoide - Tireotoxicose: Diagnóstico, Etiologia, Tratamento, Tireotoxicose na Gestação e Crise Tireotóxica",0],[31,"Pneumo","Doença Pulmonar Obstrutiva Crônica (DPOC)",0],[32,"Pediatria","Tuberculose na Infância",2],[32,"Cirurgia","Hérnias da Parede Abdominal",1],[32,"Preventiva","Processo Saúde-Doença",4],[32,"Ginecologia","Planejamento Familiar",3],[32,"Obstetrícia","Sangramento da Primeira Metade",3],[32,"Pediatria","Febre na Pediatria",2],[33,"Cirurgia","Cirurgia Bariátrica e Metabólica (Tratamento Cirúrgico da Obesidade)",1],[33,"Ginecologia","Climatério e Terapia Hormonal",3],[33,"Endocrino","Obesidade - Obesidade e Síndrome Metabólica",0],[33,"Pediatria","Cardiopatias Congênitas",2],[33,"Cirurgia","Vesícula e Vias Biliares",1],[33,"Preventiva","Medidas de Saúde Coletiva - Parte I: Indicadores de Morbidade",4],[34,"Obstetrícia","Sangramento da Segunda Metade",3],[34,"Pediatria","Diarreia",2],[34,"Cirurgia","Proctologia",1],[34,"Ginecologia","Infertilidade Conjugal",3],[34,"Endocrino","Metabolismo Ósseo e Mineral - Hipercalcemia",0],[34,"Pediatria","Doença do Refluxo Gastroesofágico em Pediatria",2],[35,"Cirurgia","Cirurgia Infantil - Parte I",1],[35,"Preventiva","Medidas de Saúde Coletiva - Parte II: Indicadores de Mortalidade",4],[35,"Obstetrícia","Prematuridade e Trabalho de Parto Prematuro",3],[35,"Pediatria","Infecção de Trato Urinário em Pediatria",2],[35,"Cirurgia","Cirurgia Infantil - Parte II",1],[35,"Ginecologia","Síndrome Pré-Menstrual",3],[36,"Infectologia","Micoses Invasivas",0],[36,"Endocrino","Metabolismo Ósseo e Mineral - Hipocalcemia",0],[36,"Gastro","Anatomia e Fisiologia do Cólon e Síndrome do Intestino Irritável",0],[36,"Pediatria","Doença de Kawasaki",2],[36,"Cirurgia","Cirurgia Infantil - Parte III",1],[36,"Preventiva","Medidas de Saúde Coletiva - Parte III: Indicadores Demográficos + Transição Demográfica-Epidemiológica",4],[37,"Ginecologia","Cervicites",3],[37,"Obstetrícia","Rotura Prematura de Membranas",3],[37,"Pediatria","Febre Reumática",2],[37,"Cirurgia","Cirurgia Vascular",1],[37,"Endocrino","Metabolismo Ósseo e Mineral - Osteoporose e Doença Óssea de Paget",0],[37,"Nefrologia","Doenças Glomerulares",0],[38,"Pediatria","Emergências Pediátricas",2],[38,"Cirurgia","Urologia",1],[38,"Preventiva","Processos Epidêmicos e Epidemiologia das Doenças Infecciosas",4],[38,"Ginecologia","Doença Inflamatória Pélvica",3],[38,"Obstetrícia","Abortamento de Repetição",3],[38,"Pediatria","Choque em Pediatria",2],[39,"Cirurgia","Cirurgia Plástica",1],[39,"Infectologia","Hepatoesplenomegalias Infecciosas",0],[39,"Endocrino","Adrenal - Hipocortisolismo (Insuficiência Adrenal)",0],[39,"Gastro","Distúrbios Disabsortivos",0],[39,"Pediatria","Convulsão Febril",2],[39,"Cirurgia","Cirurgia Torácica",1],[40,"Preventiva","Vigilância em Saúde",4],[40,"Infectologia","Aula Bônus - Sífilis e Outras ISTs",0],[40,"Ginecologia","Úlceras Genitais",3],[40,"Obstetrícia","Gestação Múltipla",3],[40,"Pediatria","Anafilaxia e Urticária",2],[40,"Cirurgia","Temas Gerais em Cirurgia",1],[41,"Ginecologia","Vulvovaginites",3],[41,"Infectologia","Influenza",0],[41,"Endocrino","Adrenal - Hipercortisolismo (Síndrome de Cushing)",0],[41,"Nefrologia","Nefrolitíase",0],[41,"Pediatria","Hiperplasia Adrenal Congênita",2],[41,"Preventiva","Sistemas de Informação em Saúde",4],[42,"Obstetrícia","Síndromes Hipertensivas da Gestação",3],[42,"Neuro","Doenças Neuromusculares (Neuropatias Periféricas, Miopatias, Doenças da Junção Neuromuscular e Doença do Neurônio Motor)",0],[42,"Reumato","Artrite Reumatoide (Apêndice - Medicações na Reumatologia)",0],[42,"Pediatria","Alergia Alimentar",2],[42,"Ginecologia","Rastreamento do Câncer de Colo Uterino",3],[42,"Infectologia","Parasitoses",0],[42,"Endocrino","Adrenal - Feocromocitoma, Hiperaldosteronismo e Incidentaloma Adrenal",0],[43,"Gastro","Doença Inflamatória Intestinal",0],[43,"Hemato","Introdução ao Estudo das Anemias",0],[43,"Pediatria","Obesidade Infantil e na Adolescência",2],[43,"Preventiva","Pesquisa Epidemiológica e Medidas de Associação",4],[43,"Obstetrícia","Diabetes Mellitus na Gestação",3],[43,"Reumato","Espondiloartrites",0],[43,"Pediatria","Constipação Intestinal",2],[43,"Ginecologia","Câncer de Colo Uterino",3],[44,"Infectologia","Covid 19",0],[44,"Endocrino","Hipófise - Hiperprolactinemia",0],[44,"Hemato","Anemias Microcíticas",0],[44,"Pediatria","Desnutrição na Infância",2],[44,"Preventiva","Testes Diagnósticos",4],[44,"Ginecologia","Tumores Anexiais e Câncer de Ovário",3],[44,"Obstetrícia","Sífilis na Gestação e Sífilis Congênitas",3],[44,"Neuro","Distúrbios do Movimento",0],[44,"Pediatria","Hipertensão Arterial na Criança e Adolescente",2],[45,"Infectologia","Infecções Relacionadas à Assistência em Saúde - Infecção do sítio cirúrgico e antibioticoprofilaxia",0],[45,"Endocrino","Neoplasias Endócrinas Múltiplas",0],[45,"Reumato","Artrites Microcristalinas",0],[45,"Hemato","Anemias Macrocíticas",0],[45,"Reumato","Vasculites",0],[45,"Pediatria","Púrpura de Hennoch Schonlein-Vasculite por IGA",2],[45,"Preventiva","Estatística Médica",4],[45,"Ginecologia","Doenças de Vulva e Vagina",3],[45,"Obstetrícia","Ultrassom em Obstetrícia",3],[45,"Cardiologia","Cardiomiopatias",0],[46,"Pediatria","Artrite Idiopática Juvenil",2],[46,"Infectologia","Raiva, Tétano, Mordedura e Arranhadura Animal",0],[46,"Pneumo","Neoplasias Pulmonares",0],[46,"Reumato","Artropatias Infecciosas",0],[46,"Hemato","Anemias Hemolíticas",0],[46,"Pediatria","Tópicos em Pediatria",2],[46,"Preventiva","Bases de Saúde do Trabalhador e Normas Regulamentadoras",4],[46,"Ginecologia","Câncer do Corpo do Útero",3],[46,"Obstetrícia","Vitalidade Fetal",3],[46,"Ginecologia","Doenças Benignas da Mama",3],[47,"Hemato","Anemias Associadas a Condições Não Hematológicas",0],[47,"Obstetrícia","Alteração do Volume de Líquido Amniótico",3],[47,"Reumato","Doenças Autoimunes do Tecido Conjuntivo - Parte 1",0],[47,"Hemato","Hemostasia I: Conceitos Básicos e Anticoagulantes",0],[47,"Ortopedia","Doenças da Coluna Vertebral",1],[47,"Otorrino","Infecções de Vias Aéreas Superiores - Parte I",1],[47,"Ginecologia","Rastreamento do Câncer de Mama",3],[47,"Nefrologia","Túbulo-Interstício Renal",0],[47,"Reumato","Doenças Autoimunes do Tecido Conjuntivo - Parte 2",0],[47,"Hemato","Hemostasia II: Doenças Hemostáticas",0],[48,"Hepato","Hepatites Virais",0],[48,"Ortopedia","Doenças do Ombro e Cotovelo",1],[48,"Otorrino","Infecções de Vias Aéreas Superiores - Parte II",1],[48,"Ginecologia","Câncer de Mama",3],[48,"Obstetrícia","Restrição de Crescimento Fetal e Óbito Fetal",3],[48,"Neuro","Distúrbios do Sono",0],[48,"Reumato","Doenças do Osso e da Cartilagem",0],[48,"Hemato","Leucemias Agudas",0],[48,"Ortopedia","Doenças da Mão e Síndromes Compressivas",1],[48,"Otorrino","Infecções de Vias Aéreas Superiores - Parte III",1],[49,"Oftalmo","Síndrome do Olho Vermelho",1],[49,"Ginecologia","Incontinência Urinária",3],[49,"Reumato","Síndromes Dolorosas Crônicas",0],[49,"Hemato","Leucemias Crônicas, Linfomas, Mielodisplasias e Mieloproliferações",0],[49,"Ortopedia","Oncologia Ortopédica e Osteomielite",1],[49,"Otorrino","Otoneurologia, Vertigens e Audiologia",1],[49,"Oftalmo","Córnea e Cristalino",1],[49,"Ginecologia","Prolapso de Órgãos Pélvicos",3],[49,"Gastro","Neoplasias de Estômago e Esôfago",0],[49,"Reumato","Reumatologia Pediátrica",0],[50,"Hemato","Mieloma Múltiplo (Gamopatias Monoclonais)",0],[50,"Ortopedia","Desenvolvimento Ortopédico da Criança",1],[50,"Ortopedia","Quadril Pediátrico",1],[50,"Otorrino","Cirurgia de Cabeça e Pescoço - Laringologia, Apneia do Sono e SRO",1],[50,"Ortopedia","Ombro e Joelho Pediátrico",1],[50,"Gastro","Polipose Intestinal e Câncer Colorretal",0],[50,"Reumato","Miscelânea",0],[50,"Hemato","Medicina Transfusional",0],[50,"Hepato","Outras Causas de Hepatopatia Crônica",0],[50,"Otorrino","Cirurgia de Cabeça e Pescoço - Manejo dos Nódulos de Tireoide, Câncer de Tireoide e Tireoidectomia",1],[51,"Ortopedia","Maus Tratos",1],[51,"Oftalmo","Glaucoma",1],[51,"Obstetrícia","Aloimunização Materna e Doença Hemolítica Perinatal",3],[51,"Neuro","Doenças Desmielinizantes e Encefalites Autoimunes",0],[51,"Hepato","Hepatopatias Autoimunes",0],[52,"Hepato","Complicações da Cirrose Hepática",0],[52,"Otorrino","Cirurgia de Cabeça e Pescoço - Neoplasias Benignas e Malignas de Cabeça e Pescoço, Doenças Congênitas Cervicofaciais e Traqueostomia",1],[52,"Hepato","Síndrome Hepatorrenal e Síndrome Hepatopulmonar",0],[52,"Hepato","Tumores Hepáticos",0],[52,"Oftalmo","Distúrbios da Refração",1]],"DISC":["Pediatria","Cirurgia","Ginecologia","Obstetrícia","Preventiva","Infectologia","Cardiologia","Endocrino","Gastro","Nefrologia","Neuro","Pneumo","Reumato","Hemato","Hepato","Psiquiatria","Dermato","Ortopedia","Otorrino","Oftalmo","Medicina Legal"],"MOT":["Não sabia o conteúdo","Sabia, mas esqueci","Confundi conceitos","Li errado / falta de atenção","Chutei","Falta de tempo"],"ORIG":["Tarefa do cronograma","Simulado semanal","Simulado final","Banco de questões","Prova anterior","Outra"],"ORIGX":["Banco de questões","Prova anterior","Simulado","Outra"],"TIPO":["Prova anterior na íntegra","Simulado completo","Simulado Final 1","Simulado Final 2","Outro"],"SIMD":["Pediatria","Cirurgia","Ginecologia","Obstetrícia","Preventiva","Infectologia","Cardiologia","Endocrino","Gastro","Nefrologia","Neuro","Pneumo","Reumato","Hemato","Hepato","Psiquiatria","Dermato","Ortopedia","Otorrino","Oftalmo"],"AREAS":["Clínica Médica","Cirurgia","Pediatria","Ginecologia e Obstetrícia","Medicina Preventiva","Faculdade (sem peso)"]};
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
+const pd=s=>{if(!s||typeof s!=='string')return null;const[y,m,d]=s.split('-').map(Number);if(!y||!m||!d)return null;return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const DAY=864e5;
+const addD=(d,k)=>{const x=new Date(d);x.setDate(x.getDate()+Math.round(k));return x};
+const fd=s=>{const d=typeof s==='string'?pd(s):s;return d?d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'}):'—'};
+const pc=x=>x==null||!isFinite(x)?'—':Math.round(x*100)+'%';
+const fh=h=>{const m=Math.round(h*60);return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
+const f1=x=>x==null||!isFinite(x)?'—':(Math.round(x*10)/10).toLocaleString('pt-BR');
+const opts=(arr,sel)=>arr.map(o=>`<option${o===sel?' selected':''}>${esc(o)}</option>`).join('');
+const VIEWS=[['hoje','Hoje'],['cronograma','Cronograma'],['revisar','Temas para revisar'],['extras','Questões extras'],['erros','Caderno de erros'],['provas','Provas e simulados'],['horas','Horas de estudo'],['flashcards','Flashcards'],['simulados','Simulados finais'],['painel','Painel'],['config','Configuração']];
+const T=D.T.map((r,i)=>({i,w:r[0],disc:r[1],ass:r[2],area:r[3],num:0}));
+{const c={};T.forEach(t=>{c[t.w]=(c[t.w]||0)+1;t.num=c[t.w]})}
+const ASS={};T.forEach(t=>{(ASS[t.disc]=ASS[t.disc]||[]).includes(t.ass)||ASS[t.disc].push(t.ass)});
+const AREAN=[0,0,0,0,0,0];T.forEach(t=>AREAN[t.area]++);
+const DEF={start:'',meta:0.75,redo:7,hw:'',alvo:'',prova:'',dpw:6,rev:8,w0:.2,w1:.2,w2:.2,w3:.2,w4:.2,corte:'',pf:25,pb:5,pl:15,pa:'Sim',pauto:'Não'};
+const fresh=()=>({cfg:{...DEF},t:{},w:{},x:{},e:{},p:{},h:{},f:{},sf:{},r:{}});
+let S=fresh(),ready=false,backend=null,pending=false,openT=new Set(),flt={w:'atual',d:'',s:''},sfTab='1';
+
+function put(id,data){
+  if(id==='cfg'){S.cfg={...DEF,...(data||{})};return}
+  const k=id.slice(0,id.indexOf('-')),key=id.slice(id.indexOf('-')+1);
+  if(!S[k]||k==='cfg')return; if(data)S[k][key]=data;else delete S[k][key];
+}
+function getDoc(id){if(id==='cfg')return S.cfg;const k=id.slice(0,id.indexOf('-'));return S[k]?.[id.slice(id.indexOf('-')+1)]}
+function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',ms)}
+const queue={};
+function save(id,data){
+  if(!ready){toast('Ainda carregando seus dados — tente de novo em instantes.');render();return false}
+  put(id,data);clearTimeout(save.r);save.r=setTimeout(render,0);
+  queue[id]=(queue[id]||Promise.resolve()).then(()=>backend.write(id,data)).catch(e=>{toast(e&&e.code==='quota_exceeded'?'O banco de dados está cheio: apague registros antigos.':'Não foi possível salvar. Verifique a conexão.')});
+  return true;
+}
+
+/* ---------- cálculos ---------- */
+function calc(){
+  const c=S.cfg,td=today(),meta=n(c.meta)||0.75,st=pd(c.start),pv=pd(c.prova);
+  const X={},XT={q:0,a:0};
+  for(const x of Object.values(S.x)){const k=x.disc+'|'+x.ass;X[k]=X[k]||{q:0,a:0};X[k].q+=n(x.q);X[k].a+=n(x.a);XT.q+=n(x.q);XT.a+=n(x.a)}
+  const E={};for(const e of Object.values(S.e)){const k=e.disc+'|'+e.ass;E[k]=(E[k]||0)+1}
+  const W=[c.w0,c.w1,c.w2,c.w3,c.w4].map(n);
+  const rows=T.map(t=>{
+    const s=S.t[t.i]||{},k=t.disc+'|'+t.ass,x=X[k]||{q:0,a:0};
+    const q=n(s.q),a=n(s.a),sq=n(s.sq),sa=n(s.sa),rq=n(s.rq),ra=n(s.ra);
+    const tot=q+sq+x.q,pct=tot?(a+sa+x.a)/tot:null,rp=rq>0?ra/rq:null;
+    let sit='';if(pct!=null){if(rq>0)sit=rp>=meta?'✔ Recuperado':'⚠ Revisar de novo';else sit=pct>=meta?'✔ OK':(s.rev?'Revisado':'⚠ Revisar')}
+    const peso=t.area<5?W[t.area]/AREAN[t.area]:null;
+    const score=sit[0]==='⚠'&&peso!=null?peso*(1-(rp!=null?rp:pct)):null;
+    const wd=st?addD(st,7*(t.w-1)):null;
+    return {...t,s,q,a,sq,sa,rq,ra,xq:x.q,xa:x.a,tot,pct,rp,sit,peso,score,err:E[k]||0,wd,done:!!s.done};
+  });
+  const done=rows.filter(r=>r.done).length,rem=T.length-done;
+  let wk=null,weeksEl=null;
+  if(st){wk=Math.max(1,Math.min(52,Math.floor((td-st)/DAY/7)+1));weeksEl=Math.max(1,(td-st)/DAY/7)}
+  const withDate=rows.filter(r=>r.done&&pd(r.s.date)).length;
+  const recentMode=weeksEl>=4&&done>0&&withDate>=0.8*done;
+  const ritmo=weeksEl==null?null:recentMode?rows.filter(r=>r.done&&pd(r.s.date)>addD(td,-28)).length/4:done/weeksEl;
+  const weeksLeft=pv?(pv-td)/DAY/7-n(c.rev):null;
+  const need=weeksLeft!=null&&weeksLeft>0?rem/weeksLeft:null;
+  const fim=ritmo>0&&rem>0?addD(td,rem/ritmo*7):null;
+  const teoriaAte=pv?addD(pv,-7*n(c.rev)):null;
+  let diag;
+  if(rem===0)diag='✔ Cronograma concluído! Agora é revisão e simulados.';
+  else if(!pv)diag='Preencha a data da prova em Configuração para ver o diagnóstico.';
+  else if(ritmo==null)diag='Preencha a data de início em Configuração.';
+  else if(!(weeksLeft>0))diag='⚠ O prazo da teoria acabou: priorize os temas para revisar e os simulados.';
+  else if(ritmo>=need)diag='✔ No ritmo para terminar a tempo. Mantenha!';
+  else diag='⚠ Acelere: faça +'+f1(need-ritmo)+' tarefas por semana para terminar a tempo.';
+  const risk=rows.filter(r=>r.score!=null).sort((a,b)=>b.score-a.score);
+  // horas
+  const H=Object.entries(S.h).map(([id,h])=>({...h,id,d:pd(h.date),t:n(h.h)+n(h.m)/60})).filter(h=>h.d);
+  const hDay=d=>H.filter(h=>+h.d===+d).reduce((s,h)=>s+h.t,0);
+  const mon=addD(td,-((td.getDay()+6)%7));
+  const hRange=(a,b)=>H.filter(h=>h.d>=a&&h.d<=b).reduce((s,h)=>s+h.t,0);
+  // erros
+  const redo=n(c.redo)||7;
+  const ER=Object.entries(S.e).map(([id,e])=>{const d=pd(e.date),r=d?addD(d,redo):null;let s='';if(d)s=e.redone!=='Sim'?(r<=td?'Refazer agora':'Aguardando'):(e.right==='Sim'?'Dominada':'Errei de novo');return{...e,id,d,r,status:s}}).sort((a,b)=>(a.d||0)-(b.d||0));
+  const P=Object.entries(S.p).map(([id,p])=>{const nota=n(p.q)?n(p.a)/n(p.q):null,ct=c.corte===''?null:n(c.corte)/100,dif=nota!=null&&ct!=null?(nota-ct)*100:null;return{...p,id,d:pd(p.date),nota,ct,dif}}).sort((a,b)=>(a.d||0)-(b.d||0));
+  const F=Object.values(S.f);
+  const fl=(k,days)=>F.filter(f=>f[k]==='Sim'&&pd(f.date)>addD(td,-days)&&pd(f.date)<=td).length;
+  return {c,td,meta,st,pv,rows,done,rem,wk,weeksEl,recentMode,ritmo,weeksLeft,need,fim,teoriaAte,diag,risk,H,hDay,mon,hRange,ER,P,XT,fl,W};
+}
+
+/* ---------- views ---------- */
+const sitPill=s=>!s?'<span class="pill">sem dados</span>':`<span class="pill ${s[0]==='⚠'?'warn':s[0]==='✔'?'good':''}">${esc(s)}</span>`;
+const bar=(x,cls='')=>`<div class="bar"><i class="${cls}" style="width:${Math.max(0,Math.min(100,(x||0)*100)).toFixed(1)}%"></i></div>`;
+const noStart=c=>c.c.start?'':`<div class="note"><b>Comece pela Configuração:</b> defina a data de início (segunda-feira da Semana 1) e a data da prova para ativar a semana atual, o ritmo e a contagem regressiva. <a href="#config">Abrir Configuração</a></div>`;
+
+const cellIn=(k,f,v,row,extra='')=>`<input class="cell" type="number" min="0" inputmode="numeric" data-k="${k}" data-f="${f}" data-col="${f}" data-row="${row}" value="${esc(v??'')}" aria-label="${f}" ${extra}>`;
+const heatmap=C=>`<div class="heat" aria-label="Progresso das 52 semanas">${Array.from({length:52},(_,i)=>{const w=i+1,all=C.rows.filter(r=>r.w===w),d=all.filter(r=>r.done).length,p=all.length?d/all.length:0,late=C.wk&&w<C.wk&&p<1;return `<a href="#cronograma" data-goweek="${w}" class="hc${w===C.wk?' now':''}${late?' late':''}" style="background:color-mix(in srgb,var(--ok) ${Math.round(p*100)}%,var(--line))" title="Semana ${w}: ${d}/${all.length} feitas">${w}</a>`}).join('')}</div>
+<div class="axis small"><span>Cada quadrado é uma semana · verde = feito · borda amarela = semana atual · borda vermelha = atrasada</span><span><a href="#cronograma">Abrir cronograma →</a></span></div>`;
+
+function remList(C){
+  const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),t=iso(C.td);
+  const L=Object.entries(S.r).map(([id,r])=>({...r,id})).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  return `${L.map(r=>{const ok=r.done===t,due=!ok&&r.time&&r.time<=hm;return `<label class="row"><input type="checkbox" data-k="r-${esc(r.id)}" data-f="done"${ok?' checked':''}><div class="t">${esc(r.txt)}</div><span class="pill ${ok?'good':due?'warn':''}">${ok?'feito':due?'agora':'às '+esc(r.time)}</span>${delBtn('r-'+r.id)}</label>`}).join('')||'<p class="mut small">Nenhum lembrete. Use os atalhos abaixo ou crie o seu.</p>'}
+  <div class="chips">${[['Revisar flashcards no Anki','21:00'],['Lançar as horas do dia','22:00'],['Refazer questões erradas','19:00'],['Fazer o simulado da semana','10:00']].filter(([x])=>!L.some(r=>r.txt===x)).map(([x,h])=>`<button type="button" class="ghost" data-rem="${esc(x)}|${h}">+ ${esc(x)} · ${h}</button>`).join('')}</div>
+  <form class="add tight" data-add="r"><label class="wide2">Lembrete<input name="txt" required placeholder="Ex.: Aula de Pediatria"></label><label>Horário<input type="time" name="time" required value="20:00"></label><button>Adicionar</button></form>
+  <p class="mut small">Os lembretes tocam e aparecem enquanto este site estiver aberto. Desmarcam sozinhos no dia seguinte.</p>`;
+}
+
+function pomoCard(C){
+  const wkRows=C.wk?C.rows.filter(r=>r.w===C.wk&&!r.done):[];
+  const t=iso(C.td),cnt=Object.values(S.h).filter(h=>h.date===t&&String(h.obs||'').startsWith('Pomodoro')).length;
+  return `<div class="pomo-card">
+   <div class="pm-mode" data-pm>Foco</div>
+   <div class="pm-time" data-pt>25:00</div>
+   <div class="pm-bar"><i data-pbar></i></div>
+   <div class="pm-btns"><button type="button" data-pomo="toggle" data-pbtn>Iniciar</button><button type="button" class="ghost" data-pomo="skip">Pular</button><button type="button" class="ghost" data-pomo="reset">Zerar</button></div>
+   <label class="fld">Estudando agora<select id="pomotask"><option value="">— escolha a tarefa (opcional)</option>${wkRows.map(r=>`<option value="${r.i}"${String(P.task)===String(r.i)?' selected':''}>${esc(r.disc)} · ${esc(r.ass)}</option>`).join('')}</select></label>
+   <div class="small mut">${cnt} pomodoro${cnt===1?'':'s'} hoje · ${fh(C.hDay(C.td))} registradas${S.cfg.pa==='Não'?'':' · cada foco concluído entra sozinho em Horas'}</div>
+  </div>`;
+}
+
+function vHoje(C){
+  const c=C.c,td=C.td,ft=S.f[iso(td)]||{},hT=C.hDay(td),metaDia=n(c.hw)?n(c.hw)/Math.max(1,n(c.dpw)):null;
+  const wkRows=C.wk?C.rows.filter(r=>r.w===C.wk):[];
+  const wSim=C.wk?S.w[C.wk]||{}:{};
+  const late=C.wk?C.rows.filter(r=>r.w<C.wk&&!r.done):[];
+  const redoNow=C.ER.filter(e=>e.status==='Refazer agora');
+  const dias=C.pv?Math.round((C.pv-td)/DAY):null;
+  return noStart(C)+`
+<section class="top3">
+ <div class="slab"><div class="big">${dias==null?'—':dias}</div><div class="lab">${dias==null?'defina a data da prova':'dias até a prova'}${c.alvo?' · '+esc(c.alvo):''}</div>
+  <div class="slab-sub">Semana <b>${C.wk||'—'}</b> de 52 · ${C.done}/${T.length} tarefas</div>
+  <div class="slab-bar"><i style="width:${(C.done/T.length*100).toFixed(1)}%"></i></div></div>
+ ${pomoCard(C)}
+ <div class="kpis k2">
+  <div class="kpi"><div class="v">${f1(C.need)}</div><div class="l">Ritmo necessário (tarefas/sem.)</div></div>
+  <div class="kpi"><div class="v ${C.ritmo!=null&&C.need!=null&&C.ritmo<C.need?'red':''}">${f1(C.ritmo)}</div><div class="l">Seu ritmo</div></div>
+  <div class="kpi"><div class="v">${C.fim?fd(C.fim):'—'}</div><div class="l">Termina a teoria em</div></div>
+  <div class="kpi"><div class="v">${C.teoriaAte?fd(C.teoriaAte):'—'}</div><div class="l">Prazo da teoria</div></div>
+  <div class="diag ${C.diag[0]==='⚠'?'red':C.diag[0]==='✔'?'ok':''}" style="grid-column:1/-1">${esc(C.diag)}</div>
+ </div>
+</section>
+<section>${heatmap(C)}</section>
+<section class="grid2">
+ <div>
+  <h2>Esta semana <span class="mut small">${C.wk?'digite direto na tabela · Enter desce':''}</span></h2>
+  ${C.wk?`<div class="scroll"><table class="grid"><thead><tr><th></th><th>Tarefa</th><th class="n">Questões</th><th class="n">Acertos</th><th class="n">%</th></tr></thead><tbody>
+  ${wkRows.map((r,j)=>`<tr class="${r.done?'dn':''}"><td><input type="checkbox" data-k="t-${r.i}" data-f="done"${r.done?' checked':''} aria-label="Feita"></td><td><div class="d">${esc(r.disc)}</div>${esc(r.ass)}</td><td class="n">${cellIn('t-'+r.i,'q',r.s.q,j)}</td><td class="n">${cellIn('t-'+r.i,'a',r.s.a,j)}</td><td class="n"><b data-pc="${r.i}:pt">${pc(r.q?r.a/r.q:null)}</b></td></tr>`).join('')}
+  <tr class="simrow"><td><input type="checkbox" data-k="w-${C.wk}" data-f="done"${wSim.done?' checked':''} aria-label="Simulado feito"></td><td colspan="4"><b>Simulado de revisão da semana</b> <span class="mut small">— lance por tema no <a href="#cronograma">cronograma</a></span></td></tr>
+  </tbody></table></div>
+  ${late.length?`<p class="red small"><b>${late.length} tarefa${late.length>1?'s':''} atrasada${late.length>1?'s':''}</b> de semanas anteriores. <button type="button" class="ghost sm" data-goweek="late">Ver atrasadas</button></p>`:''}`
+  :'<p class="mut">Defina a data de início em Configuração para ver as tarefas da semana.</p>'}
+ </div>
+ <div>
+  <h2>Checklist de hoje <span class="mut small">${fd(td)}</span></h2>
+  <div class="chk">
+   <button data-flash="n" class="${ft.n==='Sim'?'on':''}">${ft.n==='Sim'?'✔':'○'} Flashcards novos</button>
+   <button data-flash="r" class="${ft.r==='Sim'?'on':''}">${ft.r==='Sim'?'✔':'○'} Revisão de flashcards</button>
+  </div>
+  <div class="row"><div class="t">Horas líquidas hoje${metaDia?` <span class="mut">· meta ${fh(metaDia)}</span>`:''}${metaDia?bar(hT/metaDia,hT>=metaDia?'g':''):''}</div><b>${fh(hT)}</b></div>
+  <form class="add tight" data-add="h"><input type="hidden" name="date" value="${iso(td)}"><label>Horas<input name="h" type="number" min="0" max="24" inputmode="numeric"></label><label>Min<input name="m" type="number" min="0" max="59" inputmode="numeric"></label><button>+ Lançar horas</button></form>
+  <div class="row"><div class="t">Questões erradas para refazer</div><a href="#erros" class="${redoNow.length?'red':''}"><b>${redoNow.length}</b></a></div>
+  <h3 style="margin-top:18px">Errou uma questão? <span class="mut small">anote em 5 segundos</span></h3>
+  <form class="add tight" data-add="e"><input type="hidden" name="date" value="${iso(td)}"><input type="hidden" name="orig" value="Tarefa do cronograma">${discAss()}<label>Por que errei<select name="why">${opts(D.MOT)}</select></label><button>+ Caderno de erros</button></form>
+ </div>
+</section>
+<section class="grid2">
+ <div><h2>Lembretes</h2>${remList(C)}</div>
+ <div><h2>Temas que mais tiram pontos</h2>
+  ${C.risk.length?C.risk.slice(0,6).map(r=>`<div class="row"><div class="t"><div class="d">${esc(r.disc)} · sem. ${r.w}</div>${esc(r.ass)}</div><span class="pill warn">${pc(r.rp!=null?r.rp:r.pct)}</span><b class="small">${(r.score*100).toFixed(2)} pts</b></div>`).join('')+'<p class="small"><a href="#revisar">Lista completa →</a></p>':'<p class="mut">Nenhum tema abaixo da meta por enquanto.</p>'}
+  ${redoNow.length?`<h3 style="margin-top:18px">Refazer hoje</h3>${redoNow.slice(0,5).map(e=>`<div class="row"><div class="t"><div class="d">${esc(e.disc)} · errou em ${fd(e.d)}</div>${esc(e.ass)}</div><button type="button" class="ghost sm" data-redo="${esc(e.id)}|Sim">Acertei</button><button type="button" class="ghost sm" data-redo="${esc(e.id)}|Não">Errei</button></div>`).join('')}`:''}
+ </div>
+</section>`;
+}
+
+function vCrono(C){
+  let rows=C.rows;
+  const wSel=flt.w==='atual'?(C.wk||1):flt.w==='todas'||flt.w==='late'?null:+flt.w;
+  if(wSel)rows=rows.filter(r=>r.w===wSel);
+  if(flt.w==='late')rows=rows.filter(r=>C.wk&&r.w<C.wk&&!r.done);
+  if(flt.d)rows=rows.filter(r=>r.disc===flt.d);
+  if(flt.s==='p')rows=rows.filter(r=>!r.done);if(flt.s==='f')rows=rows.filter(r=>r.done);if(flt.s==='r')rows=rows.filter(r=>r.sit[0]==='⚠');
+  const weeks=[...new Set(rows.map(r=>r.w))];
+  let j=0;
+  return noStart(C)+`<h2>Cronograma 2027</h2>
+  <p class="mut small">Funciona como a planilha: digite direto nas células. <b>Enter</b> ou <b>↓</b> desce para a próxima tarefa, <b>↑</b> sobe. Marcar a caixa preenche a data de hoje.</p>
+  ${heatmap(C)}
+  <div class="filters" style="margin-top:16px">
+   <label class="fld">Semana<select id="fw"><option value="atual"${flt.w==='atual'?' selected':''}>Semana atual${C.wk?' ('+C.wk+')':''}</option><option value="late"${flt.w==='late'?' selected':''}>Atrasadas</option><option value="todas"${flt.w==='todas'?' selected':''}>Todas as 52</option>${Array.from({length:52},(_,i)=>`<option value="${i+1}"${flt.w==String(i+1)?' selected':''}>Semana ${i+1}</option>`).join('')}</select></label>
+   <label class="fld">Disciplina<select id="fdisc"><option value="">Todas</option>${opts(D.DISC,flt.d)}</select></label>
+   <label class="fld">Situação<select id="fs"><option value="">Todas</option><option value="p"${flt.s==='p'?' selected':''}>Pendentes</option><option value="f"${flt.s==='f'?' selected':''}>Feitas</option><option value="r"${flt.s==='r'?' selected':''}>⚠ Abaixo da meta</option></select></label>
+  </div>
+  ${rows.length?`<div class="scroll"><table class="grid wide"><thead><tr><th></th><th>Disciplina · assunto</th><th>Feita em</th><th class="n">Questões</th><th class="n">Acertos</th><th class="n">%</th><th class="n">Sim. Q</th><th class="n">Sim. A</th><th class="n">% tema</th><th>Situação</th><th class="n">Rev. Q</th><th class="n">Rev. A</th><th>Observações</th></tr></thead><tbody>
+  ${weeks.map(w=>{const all=C.rows.filter(r=>r.w===w),ws=S.w[w]||{},sq=all.reduce((s,r)=>s+r.sq,0),sa=all.reduce((s,r)=>s+r.sa,0),wd=C.st?addD(C.st,7*(w-1)):null;
+   return `<tr class="wsep"><td colspan="13"><b>Semana ${w}</b>${wd?` <span class="mut">${fd(wd)} – ${fd(addD(wd,6))}</span>`:''} <span class="pill${all.every(r=>r.done)?' good':''}">${all.filter(r=>r.done).length}/${all.length}</span>${w===C.wk?' <span class="pill y">esta semana</span>':''} <label class="inl"><input type="checkbox" data-k="w-${w}" data-f="done"${ws.done?' checked':''}> simulado da semana feito</label> <span class="mut small">simulado: ${sa}/${sq} · ${pc(sq?sa/sq:null)}</span></td></tr>`+
+   rows.filter(r=>r.w===w).map(r=>{const k='t-'+r.i,row=j++;return `<tr class="${r.done?'dn':''}"><td><input type="checkbox" data-k="${k}" data-f="done"${r.done?' checked':''} aria-label="Feita"></td><td class="as"><div class="d">${esc(r.disc)}${r.err?` · ${r.err} erro${r.err>1?'s':''}`:''}${r.xq?` · +${r.xq} extras`:''}</div>${esc(r.ass)}</td>
+   <td><input class="cell dt" type="date" data-k="${k}" data-f="date" data-col="date" data-row="${row}" value="${esc(r.s.date||'')}" aria-label="Data"></td>
+   <td class="n">${cellIn(k,'q',r.s.q,row)}</td><td class="n">${cellIn(k,'a',r.s.a,row)}</td><td class="n" data-pc="${r.i}:pt">${pc(r.q?r.a/r.q:null)}</td>
+   <td class="n">${cellIn(k,'sq',r.s.sq,row)}</td><td class="n">${cellIn(k,'sa',r.s.sa,row)}</td><td class="n"><b data-pc="${r.i}:pct">${pc(r.pct)}</b></td><td data-pc="${r.i}:sit">${r.sit?sitPill(r.sit):''}</td>
+   <td class="n">${cellIn(k,'rq',r.s.rq,row)}</td><td class="n">${cellIn(k,'ra',r.s.ra,row)}</td>
+   <td><input class="cell tx" type="text" data-k="${k}" data-f="obs" data-col="obs" data-row="${row}" value="${esc(r.s.obs||'')}" aria-label="Observações"></td></tr>`}).join('')}).join('')}
+  </tbody></table></div>`:'<p class="mut">Nenhuma tarefa com esses filtros.</p>'}`;
+}
+
+function vRevisar(C){
+  const tot=C.risk.reduce((s,r)=>s+r.score,0);
+  return `<h2>Temas para revisar — onde você está perdendo pontos</h2>
+  <p class="mut small">Automático: temas abaixo da meta de ${pc(C.meta)}, ordenados pelos pontos de prova em risco (peso do tema × % de erro). Revisou? Abra o tema no cronograma e registre as questões da revisão — se ficar abaixo da meta, o tema volta para cá.</p>
+  <div class="kpis" style="margin-bottom:18px"><div class="kpi"><div class="v">${C.risk.length}</div><div class="l">Temas abaixo da meta</div></div><div class="kpi"><div class="v">${(tot*100).toFixed(2)}</div><div class="l">Pontos de prova em risco (soma, % da prova)</div></div></div>
+  ${C.risk.length?`<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Sem.</th><th>Disciplina</th><th>Assunto</th><th class="n">Questões</th><th class="n">% do tema</th><th class="n">% revisão</th><th>Situação</th><th class="n">Peso</th><th class="n">Pontos em risco</th><th class="n">Erros</th></tr></thead><tbody>
+  ${C.risk.map((r,i)=>`<tr><td>${i+1}</td><td>${r.w}</td><td>${esc(r.disc)}</td><td>${esc(r.ass)}</td><td class="n">${r.tot+r.rq}</td><td class="n">${pc(r.pct)}</td><td class="n">${r.rp!=null?pc(r.rp):'—'}</td><td>${sitPill(r.sit)}</td><td class="n">${(r.peso*100).toFixed(2)}%</td><td class="n"><b>${(r.score*100).toFixed(2)}</b></td><td class="n">${r.err}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Nenhum tema abaixo da meta. Assim que você registrar questões no cronograma ou em Questões extras, os temas fracos aparecem aqui.</p>'}`;
+}
+
+const discAss=(name,dsel)=>`<label>Disciplina<select name="disc" data-dep required><option value="">Escolha…</option>${opts(D.DISC,dsel)}</select></label><label class="wide">Assunto<select name="ass" required><option value="">Escolha a disciplina primeiro</option></select></label>`;
+const delBtn=id=>`<button class="ghost" data-del="${esc(id)}" aria-label="Apagar" style="padding:6px 10px;min-height:36px">Apagar</button>`;
+
+function vExtras(C){
+  const td=C.td,mon=C.mon,m1=new Date(td.getFullYear(),td.getMonth(),1);
+  const X=Object.entries(S.x).map(([id,x])=>({...x,id,d:pd(x.date)})).sort((a,b)=>(b.d||0)-(a.d||0));
+  const sum=f=>{const r=X.filter(f);const q=r.reduce((s,x)=>s+n(x.q),0),a=r.reduce((s,x)=>s+n(x.a),0);return[q,a]};
+  const per=[['Esta semana',sum(x=>x.d>=mon)],['Este mês',sum(x=>x.d>=m1)],['Total',sum(()=>true)]];
+  return `<h2>Questões extras — banco de questões e provas antigas</h2>
+  <p class="mut small">Toda questão feita fora das tarefas do cronograma. Escolha disciplina e assunto: o resultado entra no % do tema e no ranking de temas para revisar.</p>
+  <form class="add" data-add="x">
+   <label>Data<input type="date" name="date" value="${iso(td)}" required></label>${discAss()}
+   <label>Origem<select name="orig">${opts(D.ORIGX)}</select></label>
+   <label>Banca / ano<input name="banca"></label>
+   <label>Questões<input type="number" name="q" min="1" required inputmode="numeric"></label>
+   <label>Acertos<input type="number" name="a" min="0" required inputmode="numeric"></label>
+   <label class="wide">Observações<input name="obs"></label>
+   <button>Adicionar</button>
+  </form>
+  <div class="kpis" style="margin-bottom:18px">${per.map(([l,[q,a]])=>`<div class="kpi"><div class="v">${q?pc(a/q):'—'}</div><div class="l">${l}: ${a}/${q} questões</div></div>`).join('')}</div>
+  ${X.length?`<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Disciplina</th><th>Assunto</th><th>Origem</th><th>Banca / ano</th><th class="n">Questões</th><th class="n">Acertos</th><th class="n">%</th><th>Obs.</th><th></th></tr></thead><tbody>${X.map(x=>`<tr><td>${fd(x.d)}</td><td>${esc(x.disc)}</td><td>${esc(x.ass)}</td><td>${esc(x.orig)}</td><td>${esc(x.banca)}</td><td class="n">${n(x.q)}</td><td class="n">${n(x.a)}</td><td class="n">${pc(n(x.q)?n(x.a)/n(x.q):null)}</td><td>${esc(x.obs)}</td><td>${delBtn('x-'+x.id)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Nenhuma questão extra registrada.</p>'}`;
+}
+
+function vErros(C){
+  const ER=[...C.ER].reverse();
+  const cnt=s=>C.ER.filter(e=>e.status===s).length;
+  return `<h2>Caderno de erros</h2>
+  <p class="mut small">Uma linha por questão errada. A data para refazer é automática (${n(C.c.redo)||7} dias depois). Refez? Marque abaixo.</p>
+  <form class="add" data-add="e">
+   <label>Data<input type="date" name="date" value="${iso(C.td)}" required></label>${discAss()}
+   <label>Origem<select name="orig">${opts(D.ORIG)}</select></label>
+   <label>Banca / ano<input name="banca"></label>
+   <label>Por que errei<select name="why">${opts(D.MOT)}</select></label>
+   <label class="wide">O que a questão pedia (resumo)<textarea name="ped" rows="2"></textarea></label>
+   <label class="wide">O que aprendi / regra para lembrar<textarea name="apr" rows="2"></textarea></label>
+   <button>Adicionar erro</button>
+  </form>
+  <div class="kpis" style="margin-bottom:18px">${['Refazer agora','Aguardando','Errei de novo','Dominada'].map(s=>`<div class="kpi"><div class="v ${s==='Refazer agora'&&cnt(s)?'red':''}">${cnt(s)}</div><div class="l">${s}</div></div>`).join('')}</div>
+  ${ER.length?`<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Disciplina</th><th>Assunto</th><th>Origem</th><th>O que pedia</th><th>Por que errei</th><th>O que aprendi</th><th>Refazer em</th><th>Refeita?</th><th>Acertei na 2ª?</th><th>Status</th><th></th></tr></thead><tbody>
+  ${ER.map(e=>`<tr><td>${fd(e.d)}</td><td>${esc(e.disc)}</td><td>${esc(e.ass)}</td><td>${esc(e.orig)}${e.banca?' · '+esc(e.banca):''}</td><td>${esc(e.ped)}</td><td>${esc(e.why)}</td><td>${esc(e.apr)}</td><td>${fd(e.r)}</td>
+  <td><select data-k="e-${esc(e.id)}" data-f="redone"><option value="">—</option>${opts(['Sim','Não'],e.redone)}</select></td>
+  <td><select data-k="e-${esc(e.id)}" data-f="right"><option value="">—</option>${opts(['Sim','Não'],e.right)}</select></td>
+  <td><span class="pill ${e.status==='Refazer agora'||e.status==='Errei de novo'?'warn':e.status==='Dominada'?'good':''}">${esc(e.status)}</span></td><td>${delBtn('e-'+e.id)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Nenhum erro registrado ainda.</p>'}`;
+}
+
+function vProvas(C){
+  const P=[...C.P].reverse(),notas=C.P.filter(p=>p.nota!=null);
+  const avg=notas.length?notas.reduce((s,p)=>s+p.nota,0)/notas.length:null,best=notas.length?Math.max(...notas.map(p=>p.nota)):null,acima=C.P.filter(p=>p.dif!=null&&p.dif>=0).length;
+  return `<h2>Provas e simulados completos x nota de corte</h2>
+  <p class="mut small">Uma linha por prova na íntegra ou simulado completo.</p>
+  <div class="filters"><label class="fld" style="max-width:280px">Nota de corte da prova-alvo (%)<input type="number" min="0" max="100" step="0.1" data-k="cfg" data-f="corte" value="${esc(C.c.corte)}" placeholder="ex.: 78"></label></div>
+  <form class="add" data-add="p">
+   <label>Data<input type="date" name="date" value="${iso(C.td)}" required></label>
+   <label>Tipo<select name="tipo">${opts(D.TIPO)}</select></label>
+   <label>Banca / instituição<input name="banca"></label>
+   <label>Ano da prova<input name="ano" inputmode="numeric"></label>
+   <label>Questões<input type="number" name="q" min="1" required inputmode="numeric"></label>
+   <label>Acertos<input type="number" name="a" min="0" required inputmode="numeric"></label>
+   <button>Adicionar</button>
+  </form>
+  <div class="kpis" style="margin-bottom:18px"><div class="kpi"><div class="v">${C.P.length}</div><div class="l">Provas/simulados feitos</div></div><div class="kpi"><div class="v">${pc(avg)}</div><div class="l">Nota média</div></div><div class="kpi"><div class="v">${pc(best)}</div><div class="l">Melhor nota</div></div><div class="kpi"><div class="v">${acima}</div><div class="l">Acima do corte</div></div></div>
+  ${P.length?`<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Tipo</th><th>Banca</th><th>Ano</th><th class="n">Questões</th><th class="n">Acertos</th><th class="n">Nota</th><th class="n">Corte</th><th class="n">Diferença</th><th>Situação</th><th></th></tr></thead><tbody>${P.map(p=>`<tr><td>${fd(p.d)}</td><td>${esc(p.tipo)}</td><td>${esc(p.banca)}</td><td>${esc(p.ano)}</td><td class="n">${n(p.q)}</td><td class="n">${n(p.a)}</td><td class="n"><b>${pc(p.nota)}</b></td><td class="n">${p.ct!=null?pc(p.ct):'—'}</td><td class="n">${p.dif!=null?(p.dif>=0?'+':'')+f1(p.dif)+' pts':'—'}</td><td>${p.dif==null?'':p.dif>=0?'<span class="pill good">✔ Acima do corte</span>':`<span class="pill warn">⚠ Faltam ${f1(-p.dif)} pts</span>`}</td><td>${delBtn('p-'+p.id)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Nenhuma prova registrada.</p>'}`;
+}
+
+function vHoras(C){
+  const c=C.c,H=[...C.H].sort((a,b)=>b.d-a.d);
+  const wkOf=d=>C.st&&d>=C.st?Math.floor((d-C.st)/DAY/7)+1:'';
+  const weeks=[];if(C.st)for(let w=1;w<=52;w++){const a=addD(C.st,7*(w-1));if(a>C.td)break;weeks.push([w,a,C.hRange(a,addD(a,6))])}
+  const months={};C.H.forEach(h=>{const k=h.d.getFullYear()+'-'+String(h.d.getMonth()+1).padStart(2,'0');months[k]=(months[k]||0)+h.t});
+  const hw=n(c.hw);
+  return `<h2>Horas líquidas de estudo</h2>
+  <p class="mut small">Registre a data, as horas e os minutos líquidos. Pode lançar mais de uma vez no mesmo dia — elas somam.</p>
+  <form class="add" data-add="h">
+   <label>Data<input type="date" name="date" value="${iso(C.td)}" required></label>
+   <label>Horas<input type="number" name="h" min="0" max="24" inputmode="numeric"></label>
+   <label>Minutos<input type="number" name="m" min="0" max="59" inputmode="numeric"></label>
+   <label class="wide">Observações<input name="obs"></label>
+   <button>Adicionar</button>
+  </form>
+  <div class="kpis" style="margin-bottom:18px"><div class="kpi"><div class="v">${fh(C.hDay(C.td))}</div><div class="l">Hoje</div></div><div class="kpi"><div class="v">${fh(C.hRange(C.mon,addD(C.mon,6)))}</div><div class="l">Esta semana (seg–dom)${hw?' · meta '+hw+'h':''}</div></div><div class="kpi"><div class="v">${fh(C.H.reduce((s,h)=>s+h.t,0))}</div><div class="l">Total registrado</div></div><div class="kpi"><div class="v">${new Set(C.H.map(h=>+h.d)).size}</div><div class="l">Dias com estudo</div></div></div>
+  <div class="grid2">
+  <div><h3>Registros</h3>${H.length?`<table class="stack"><thead><tr><th>Data</th><th>Semana</th><th class="n">Total</th><th>Obs.</th><th></th></tr></thead><tbody>${H.map(h=>`<tr><td>${fd(h.d)} <span class="mut">${h.d.toLocaleDateString('pt-BR',{weekday:'short'})}</span></td><td>${wkOf(h.d)}</td><td class="n">${fh(h.t)}</td><td>${esc(h.obs)}</td><td>${delBtn('h-'+h.id)}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Nenhum registro ainda.</p>'}</div>
+  <div><h3>Por semana do cronograma</h3>${weeks.length?weeks.slice().reverse().map(([w,a,h])=>`<div class="row"><span class="pill">Sem. ${w}</span><div class="t">${bar(hw?h/hw:0,hw&&h>=hw?'g':'')}</div><b>${fh(h)}</b>${hw?`<span class="mut small">${pc(h/hw)}</span>`:''}</div>`).join(''):'<p class="mut">Defina a data de início para ver por semana.</p>'}
+  <h3 style="margin-top:20px">Por mês</h3>${Object.keys(months).sort().reverse().map(k=>`<div class="row"><div class="t">${new Date(+k.slice(0,4),+k.slice(5)-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><b>${fh(months[k])}</b></div>`).join('')||'<p class="mut">—</p>'}</div>
+  </div>`;
+}
+
+function vFlash(C){
+  const F=Object.entries(S.f).map(([id,f])=>({...f,id,d:pd(f.date)})).filter(f=>f.d).sort((a,b)=>b.d-a.d);
+  return `<h2>Flashcards — check-in diário</h2>
+  <p class="mut small">Uma linha por dia: marque se fez flashcards novos e se revisou os antigos. O Anki cuida do resto.</p>
+  <form class="add" data-add="f">
+   <label>Data<input type="date" name="date" value="${iso(C.td)}" required></label>
+   <label>Fiz flashcards novos?<select name="n">${opts(['Sim','Não'])}</select></label>
+   <label>Revisei os antigos?<select name="r">${opts(['Sim','Não'])}</select></label>
+   <label class="wide">Observações<input name="obs"></label>
+   <button>Salvar dia</button>
+  </form>
+  <div class="kpis" style="margin-bottom:18px"><div class="kpi"><div class="v">${C.fl('n',1)?'✔':'—'}</div><div class="l">Novos hoje</div></div><div class="kpi"><div class="v">${C.fl('r',1)?'✔':'—'}</div><div class="l">Revisão hoje</div></div><div class="kpi"><div class="v">${C.fl('n',7)}/7</div><div class="l">Dias com novos (7 dias)</div></div><div class="kpi"><div class="v">${C.fl('r',7)}/7</div><div class="l">Dias revisando (7 dias)</div></div></div>
+  ${F.length?`<table class="stack"><thead><tr><th>Data</th><th>Novos</th><th>Revisão</th><th>Obs.</th><th></th></tr></thead><tbody>${F.map(f=>`<tr><td>${fd(f.d)} <span class="mut">${f.d.toLocaleDateString('pt-BR',{weekday:'short'})}</span></td><td class="${f.n==='Sim'?'ok':'red'}">${esc(f.n||'—')}</td><td class="${f.r==='Sim'?'ok':'red'}">${esc(f.r||'—')}</td><td>${esc(f.obs)}</td><td>${delBtn('f-'+f.id)}</td></tr>`).join('')}</tbody></table>`:'<p class="mut">Nenhum check-in ainda.</p>'}`;
+}
+
+function sfTot(k){const s=S.sf[k]||{},R={};let Q=0,A=0;D.SIMD.forEach(d=>{let q=0,a=0;for(let j=1;j<=7;j++){q+=n(s[d+'|'+j+'|q']);a+=n(s[d+'|'+j+'|a'])}R[d]=[q,a];Q+=q;A+=a});R.Total=[Q,A];return R}
+function vSim(){
+  const k=sfTab,s=S.sf[k]||{},R=sfTot(k);
+  return `<h2>Simulados finais</h2>
+  <div class="seg">${['1','2'].map(x=>`<button class="${x===k?'':'ghost'}" data-sf="${x}">Simulado final ${x}</button>`).join('')}</div>
+  <p class="mut small">Preencha questões e acertos de cada disciplina em cada tarefa do simulado. Totais e % são automáticos e entram no Painel.</p>
+  <div class="scroll"><table class="sfg"><thead><tr><th>Disciplina</th>${Array.from({length:7},(_,j)=>`<th colspan="2">Tarefa ${j+1}</th>`).join('')}<th class="n">Questões</th><th class="n">Acertos</th><th class="n">%</th></tr>
+  <tr><th></th>${'<th>Q</th><th>A</th>'.repeat(7)}<th></th><th></th><th></th></tr></thead><tbody>
+  ${D.SIMD.map(d=>`<tr><td><b>${esc(d)}</b></td>${Array.from({length:7},(_,j)=>['q','a'].map(f=>`<td><input type="number" min="0" inputmode="numeric" aria-label="${esc(d)} tarefa ${j+1} ${f==='q'?'questões':'acertos'}" data-k="sf-${k}" data-f="${esc(d)}|${j+1}|${f}" value="${esc(s[d+'|'+(j+1)+'|'+f]??'')}"></td>`).join('')).join('')}<td class="n">${R[d][0]}</td><td class="n">${R[d][1]}</td><td class="n"><b>${pc(R[d][0]?R[d][1]/R[d][0]:null)}</b></td></tr>`).join('')}
+  <tr><td><b>Total</b></td><td colspan="14"></td><td class="n"><b>${R.Total[0]}</b></td><td class="n"><b>${R.Total[1]}</b></td><td class="n"><b>${pc(R.Total[0]?R.Total[1]/R.Total[0]:null)}</b></td></tr>
+  </tbody></table></div>`;
+}
+
+function vPainel(C){
+  const td=C.td,rows=C.rows,dias=C.pv?Math.round((C.pv-td)/DAY):null;
+  const tq=rows.reduce((s,r)=>s+r.q+r.sq+r.rq,0)+C.XT.q,ta=rows.reduce((s,r)=>s+r.a+r.sa+r.ra,0)+C.XT.a;
+  const last=C.P.length?C.P[C.P.length-1]:null,prev=C.wk?rows.filter(r=>r.w<=C.wk).length:null;
+  const hw=n(C.c.hw),hWeek=C.hRange(C.mon,addD(C.mon,6));
+  const simDone=Object.values(S.w).filter(w=>w.done).length;
+  const sf1=sfTot('1'),sf2=sfTot('2');
+  const cut=addD(td,-28);
+  const XS=Object.values(S.x).map(x=>({...x,d:pd(x.date)}));
+  const disc=D.DISC.map(d=>{const r=rows.filter(x=>x.disc===d),q=r.reduce((s,x)=>s+x.q+x.sq+x.rq,0)+XS.filter(x=>x.disc===d).reduce((s,x)=>s+n(x.q),0),a=r.reduce((s,x)=>s+x.a+x.sa+x.ra,0)+XS.filter(x=>x.disc===d).reduce((s,x)=>s+n(x.a),0);
+    const rr=r.filter(x=>pd(x.s.date)>cut),xr=XS.filter(x=>x.disc===d&&x.d>cut),rq=rr.reduce((s,x)=>s+x.q+x.sq,0)+xr.reduce((s,x)=>s+n(x.q),0),ra=rr.reduce((s,x)=>s+x.a+x.sa,0)+xr.reduce((s,x)=>s+n(x.a),0);
+    const sq=(sf1[d]?.[0]||0)+(sf2[d]?.[0]||0),sa=(sf1[d]?.[1]||0)+(sf2[d]?.[1]||0);
+    const p=q?a/q:null,p4=rq?ra/rq:null;let tend='';if(p!=null&&p4!=null&&q>rq){tend=p4-p>=.03?'↑ melhorando':p4-p<=-.03?'↓ piorando':'→ estável'}
+    return{d,n:r.length,f:r.filter(x=>x.done).length,q,a,p,sp:sq?sa/sq:null,err:C.ER.filter(e=>e.disc===d).length,p4,tend}});
+  const mot=D.MOT.map(m=>[m,C.ER.filter(e=>e.why===m).length]),mx=Math.max(1,...mot.map(m=>m[1]));
+  const stt=['Aguardando','Refazer agora','Errei de novo','Dominada'].map(s=>[s,C.ER.filter(e=>e.status===s).length]),sx=Math.max(1,...stt.map(s=>s[1]));
+  const wk=Array.from({length:52},(_,i)=>{const w=i+1,r=rows.filter(x=>x.w===w);let q=r.reduce((s,x)=>s+x.q+x.sq,0),a=r.reduce((s,x)=>s+x.a+x.sa,0);
+    if(C.st){const s0=addD(C.st,7*i),s1=addD(s0,6);XS.filter(x=>x.d>=s0&&x.d<=s1).forEach(x=>{q+=n(x.q);a+=n(x.a)})}
+    const h=C.st?C.hRange(addD(C.st,7*i),addD(C.st,7*i+6)):0;return{w,q,a,p:q?a/q:null,h}});
+  const hmax=Math.max(hw||0,...wk.map(x=>x.h),1);
+  return `<h2>Painel de desempenho</h2>
+  <div class="hero" style="margin-bottom:28px">
+   <div class="slab"><div class="big">${pc(C.done/T.length)}</div><div class="lab">do cronograma concluído · ${C.done} de ${T.length} tarefas</div></div>
+   <div class="kpis">
+    <div class="kpi"><div class="v">${dias==null?'—':dias}</div><div class="l">Dias até a prova</div></div>
+    <div class="kpi"><div class="v ${last&&last.dif!=null?(last.dif>=0?'ok':'red'):''}">${last&&last.dif!=null?(last.dif>=0?'+':'')+f1(last.dif):'—'}</div><div class="l">Última nota x corte (pts)</div></div>
+    <div class="kpi"><div class="v ${tq&&ta/tq<C.meta?'red':''}">${pc(tq?ta/tq:null)}</div><div class="l">% de acertos geral · ${tq} questões</div></div>
+    <div class="kpi"><div class="v">${fh(C.hDay(td))}</div><div class="l">Horas hoje</div></div>
+    <div class="kpi"><div class="v">${fh(hWeek)}</div><div class="l">Horas nesta semana${hw?' · '+pc(hWeek/hw)+' da meta':''}</div></div>
+    <div class="kpi"><div class="v">${C.fl('r',7)}/7</div><div class="l">Revisão de flashcards (7 dias)</div></div>
+    <div class="kpi"><div class="v">${C.ER.filter(e=>e.status==='Refazer agora').length}</div><div class="l">Erros para refazer</div></div>
+    <div class="kpi"><div class="v">${prev==null?'—':(C.done-prev>=0?'+':'')+(C.done-prev)}</div><div class="l">Saldo de tarefas (+ adiantado / − atrasado)</div></div>
+    <div class="kpi"><div class="v">${simDone}</div><div class="l">Simulados semanais feitos</div></div>
+   </div>
+  </div>
+  <section><h2>Desempenho por disciplina</h2><div class="scroll"><table class="stack"><thead><tr><th>Disciplina</th><th class="n">Tarefas</th><th>% concluído</th><th class="n">Questões</th><th class="n">% acertos</th><th class="n">% sim. finais</th><th class="n">Erros</th><th class="n">% últimas 4 sem.</th><th>Tendência</th></tr></thead><tbody>
+  ${disc.map(x=>`<tr><td><b>${esc(x.d)}</b></td><td class="n">${x.f}/${x.n}</td><td>${bar(x.n?x.f/x.n:0)}</td><td class="n">${x.q}</td><td class="n ${x.p!=null&&x.p<C.meta?'red':''}">${pc(x.p)}</td><td class="n">${pc(x.sp)}</td><td class="n">${x.err}</td><td class="n">${pc(x.p4)}</td><td class="${x.tend[0]==='↑'?'ok':x.tend[0]==='↓'?'red':''}">${x.tend||'—'}</td></tr>`).join('')}
+  </tbody></table></div></section>
+  <section class="cols">
+   <div><h3>Por que estou errando</h3>${mot.map(([m,k])=>`<div class="row"><div class="t small">${esc(m)}<div class="bar" style="margin-top:4px"><i class="r" style="width:${k/mx*100}%"></i></div></div><b>${k}</b></div>`).join('')}</div>
+   <div><h3>Caderno de erros por status</h3>${stt.map(([s,k])=>`<div class="row"><div class="t small">${esc(s)}<div class="bar" style="margin-top:4px"><i class="${s==='Dominada'?'g':s==='Aguardando'?'':'r'}" style="width:${k/sx*100}%"></i></div></div><b>${k}</b></div>`).join('')}</div>
+   <div><h3>Áreas da prova</h3>${D.AREAS.slice(0,5).map((a,i)=>{const r=rows.filter(x=>x.area===i);return `<div class="row"><div class="t small">${esc(a)} <span class="mut">· peso ${pc(C.W[i])}</span><div class="bar" style="margin-top:4px"><i class="g" style="width:${r.length?r.filter(x=>x.done).length/r.length*100:0}%"></i></div></div><b>${r.filter(x=>x.done).length}/${r.length}</b></div>`}).join('')}</div>
+  </section>
+  <section class="grid2">
+   <div><h3>% de acertos por semana <span class="mut small">· linha amarela = meta ${pc(C.meta)}</span></h3><div class="wk"><div class="meta" style="bottom:${C.meta*100}%"></div>${wk.map(x=>`<i class="${x.p!=null&&x.p<C.meta?'lo':''}" style="height:${(x.p||0)*100}%" title="Semana ${x.w}: ${pc(x.p)} (${x.a}/${x.q})"></i>`).join('')}</div><div class="axis"><span>Sem. 1</span><span>26</span><span>52</span></div></div>
+   <div><h3>Horas líquidas por semana${hw?` <span class="mut small">· linha amarela = meta ${hw}h</span>`:''}</h3><div class="wk">${hw?`<div class="meta" style="bottom:${hw/hmax*100}%"></div>`:''}${wk.map(x=>`<i style="height:${x.h/hmax*100}%" title="Semana ${x.w}: ${fh(x.h)}"></i>`).join('')}</div><div class="axis"><span>Sem. 1</span><span>26</span><span>52</span></div></div>
+  </section>`;
+}
+
+function vConfig(C){
+  const c=C.c,tw=[0,1,2,3,4].reduce((s,i)=>s+n(c['w'+i]),0),ok=Math.abs(tw-1)<1e-4;
+  const fld=(lab,f,type,hint,extra='')=>`<label class="fld">${lab}<input type="${type}" data-k="cfg" data-f="${f}" value="${esc(c[f])}" ${extra}><span class="small" style="font-weight:500">${hint}</span></label>`;
+  const AD=['Cardio, Endócrino, Gastro, Hepato, Nefro, Neuro, Pneumo, Reumato, Hemato, Infecto, Psiquiatria, Dermato','Cirurgia geral + Ortopedia, Otorrino e Oftalmo','Pediatria','Ginecologia + Obstetrícia','Preventiva / Saúde Coletiva'];
+  return `<h2>Configuração</h2>
+  <p class="mut small">Preencha pelo menos a data de início e a data da prova; o resto se calcula sozinho.</p>
+  <div class="cols" style="margin-bottom:28px">
+   ${fld('Data de início do cronograma','start','date','Segunda-feira da Semana 1. Datas das semanas, semana atual e ritmo saem daqui.')}
+   ${fld('Data da prova','prova','date','Ativa a contagem regressiva e o cálculo de ritmo.')}
+   ${fld('Prova-alvo (instituição)','alvo','text','Ex.: ENARE, USP, UNIFESP, SUS-SP…')}
+   <label class="fld">Meta de acertos (%)<input type="number" min="0" max="100" data-k="cfg" data-f="meta" data-pct value="${Math.round(n(c.meta)*100)}"><span class="small" style="font-weight:500">Tema abaixo da meta entra em Temas para revisar.</span></label>
+   ${fld('Refazer questão errada: quantos dias depois','redo','number','Usado no Caderno de erros.','min="1"')}
+   ${fld('Meta de horas líquidas por semana','hw','number','Ex.: 30. Usada em Hoje, Horas e Painel.','min="0"')}
+   ${fld('Dias de estudo por semana','dpw','number','Usado para calcular a meta de horas por dia.','min="1" max="7"')}
+   ${fld('Semanas finais reservadas só para revisão','rev','number','O cronograma precisa terminar antes disso. 0 se não quiser reservar.','min="0"')}
+   ${fld('Nota de corte da prova-alvo (%)','corte','number','Ex.: 78. Usada em Provas e simulados.','min="0" max="100" step="0.1"')}
+  </div>
+  <h2>Pomodoro</h2>
+  <div class="cols" style="margin-bottom:28px">
+   ${fld('Foco (minutos)','pf','number','Padrão: 25.','min="1" max="180"')}
+   ${fld('Pausa curta (minutos)','pb','number','Padrão: 5.','min="1" max="60"')}
+   ${fld('Pausa longa (minutos)','pl','number','A cada 4 focos. Padrão: 15.','min="1" max="90"')}
+   <label class="fld">Lançar cada foco em Horas de estudo<select data-k="cfg" data-f="pa">${opts(['Sim','Não'],c.pa)}</select><span class="small" style="font-weight:500">Soma sozinho as horas líquidas do dia.</span></label>
+   <label class="fld">Emendar a próxima etapa automaticamente<select data-k="cfg" data-f="pauto">${opts(['Não','Sim'],c.pauto)}</select><span class="small" style="font-weight:500">Começa a pausa (ou o foco) sem precisar clicar.</span></label>
+  </div>
+  <h2>Peso de cada área na sua prova</h2>
+  <p class="mut small">Padrão: 20% para cada área. Confira o edital e ajuste.</p>
+  ${D.AREAS.slice(0,5).map((a,i)=>`<div class="row"><div class="t"><b>${esc(a)}</b><div class="small mut">${AD[i]}</div></div><label style="width:110px"><input type="number" min="0" max="100" step="1" aria-label="Peso ${esc(a)} (%)" data-k="cfg" data-f="w${i}" data-pct value="${Math.round(n(c['w'+i])*1000)/10}"></label><span>%</span></div>`).join('')}
+  <p class="${ok?'ok':'red'}"><b>Total: ${f1(tw*100)}% ${ok?'✔ OK':'⚠ Ajuste os pesos para somar 100%'}</b></p>
+  <section><h2>Seus dados</h2>
+  <p class="mut small">${backend&&backend.kind==='db'?'Seus registros ficam salvos na sua conta, num espaço privado só seu — aparecem em qualquer dispositivo em que você abrir esta página.':'Seus registros estão salvos só neste navegador.'} Para fazer uma cópia de segurança, copie os dados abaixo e guarde num arquivo de texto.</p>
+  <div class="filters"><button type="button" data-exp>Copiar dados (backup)</button></div>
+  <label class="fld">Restaurar backup — cole aqui e clique em Restaurar<textarea id="imp" rows="3"></textarea></label>
+  <div class="filters" style="margin-top:10px"><button type="button" class="ghost" data-imp>Restaurar</button></div></section>`;
+}
+
+const R={hoje:vHoje,cronograma:vCrono,revisar:vRevisar,extras:vExtras,erros:vErros,provas:vProvas,horas:vHoras,flashcards:vFlash,simulados:vSim,painel:vPainel,config:vConfig};
+const view=()=>{const h=location.hash.slice(1);return R[h]?h:'hoje'};
+function render(){
+  const a=document.activeElement,main=$('#main');
+  if(main.contains(a)&&(a.matches('textarea')||a.matches('input')&&!['checkbox','date'].includes(a.type))){pending=true;return}
+  const v=view(),fk=a&&a.dataset&&a.dataset.k?[a.dataset.k,a.dataset.f]:null,sy=scrollY;
+  $('#nav').innerHTML=VIEWS.map(([k,l])=>`<a href="#${k}"${k===v?' aria-current="page"':''}>${l}</a>`).join('');
+  const keep=[...main.querySelectorAll('form.add')].map(f=>[f.dataset.add,Object.fromEntries(new FormData(f))]);
+  main.innerHTML=R[v](calc());
+  for(const [k,vals] of keep){const f=main.querySelector(`form.add[data-add="${k}"]`);if(!f)continue;for(const [nm,val] of Object.entries(vals)){const el=f.elements[nm];if(el&&el.type!=='hidden'){el.value=val;if(el.dataset.dep!==undefined)fillAss(f)}}if(vals.ass&&f.elements.ass)f.elements.ass.value=vals.ass}
+  main.querySelectorAll('form.add select[data-dep]').forEach(s=>s.value&&!s.form.elements.ass.value&&fillAss(s.form));
+  if(fk){const el=main.querySelector(`[data-k="${CSS.escape(fk[0])}"][data-f="${CSS.escape(fk[1])}"]`);if(el)el.focus({preventScroll:true})}
+  scrollTo(0,sy);
+  if(typeof pomoUI==='function')pomoUI();
+}
+function fillAss(f){const d=f.elements.disc.value,s=f.elements.ass,cur=s.value;s.innerHTML=d?'<option value="">Escolha…</option>'+opts(ASS[d]||[],cur):'<option value="">Escolha a disciplina primeiro</option>'}
+
+/* ---------- eventos ---------- */
+const main=$('#main');
+main.addEventListener('focusout',()=>setTimeout(()=>{if(pending){const a=document.activeElement;if(!(main.contains(a)&&(a.matches('textarea')||a.matches('input')&&!['checkbox','date'].includes(a.type)))){pending=false;render()}}},0));
+main.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.id==='pomotask'){P.task=el.value;savePomo();return}
+  if(el.id==='fw'){flt.w=el.value;render();return}if(el.id==='fdisc'){flt.d=el.value;render();return}if(el.id==='fs'){flt.s=el.value;render();return}
+  if(el.dataset.dep!==undefined){fillAss(el.form);return}
+  if(!el.dataset.k)return;
+  const id=el.dataset.k,f=el.dataset.f,cur=getDoc(id)||{};
+  let v=el.type==='checkbox'?el.checked:el.value;
+  if(el.type==='number'&&v!=='')v=Number(v);
+  if(el.dataset.pct!==undefined&&v!=='')v=v/100;
+  if(f==='rev')v=!!v;
+  if(id.startsWith('r-')&&f==='done')v=v?iso(today()):'';
+  if(cur[f]===v||(cur[f]==null&&v===''))return;
+  const nx={...cur,[f]:v};
+  if(id.startsWith('t-')){
+    if(f==='done'&&v&&!nx.date)nx.date=iso(today());
+    for(const [q,a] of [['q','a'],['sq','sa'],['rq','ra']])if(nx[a]!==''&&nx[a]!=null&&n(nx[a])>n(nx[q])){toast('Acertos não podem passar do número de questões.');nx[a]=n(nx[q])}
+  }
+  if(id.startsWith('sf-')){const [d,j]=f.split('|'),q=n(nx[d+'|'+j+'|q']),a=n(nx[d+'|'+j+'|a']);if(a>q){toast('Acertos não podem passar do número de questões.');nx[d+'|'+j+'|a']=q}}
+  const out={...nx};if(id==='cfg')for(const k in out)if(!(k in DEF))delete out[k];
+  pending=false;save(id,out);
+  if(id.startsWith('t-'))setTimeout(patchCalc,0);
+});
+main.addEventListener('submit',e=>{
+  const f=e.target.closest('form.add');if(!f)return;e.preventDefault();
+  const k=f.dataset.add,o=Object.fromEntries(new FormData(f));
+  if(('a' in o)&&n(o.a)>n(o.q)){toast('Acertos não podem passar do número de questões.');return}
+  if(k==='h'&&!n(o.h)&&!n(o.m)){toast('Informe horas ou minutos.');return}
+  for(const x of ['q','a','h','m'])if(x in o)o[x]=n(o[x]);
+  const id=k==='f'?'f-'+o.date:k+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  if(save(id,o)){toast('Salvo.');for(const el of f.elements)if(['q','a','h','m','obs','banca','ano','ped','apr'].includes(el.name))el.value='';render()}
+});
+main.addEventListener('click',e=>{
+  const hc=e.target.closest('a[data-goweek]');if(hc){e.preventDefault();flt.w=hc.dataset.goweek;flt.d='';flt.s='';if(location.hash==='#cronograma')render();else location.hash='cronograma';return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del){if(b.dataset.confirm){save(b.dataset.del,null);toast('Apagado.')}else{b.dataset.confirm=1;b.textContent='Confirmar';setTimeout(()=>{if(b.isConnected){delete b.dataset.confirm;b.textContent='Apagar'}},3000)}return}
+  if(b.dataset.flash){const id='f-'+iso(today()),cur=getDoc(id)||{date:iso(today())},k=b.dataset.flash;save(id,{...cur,[k]:cur[k]==='Sim'?'Não':'Sim'});return}
+  if(b.dataset.sf){sfTab=b.dataset.sf;render();return}
+  if(b.dataset.goweek){flt.w=b.dataset.goweek==='late'?'late':b.dataset.goweek;flt.d='';flt.s='';location.hash='cronograma';return}
+  if(b.dataset.rem){const [txt,time]=b.dataset.rem.split('|');save('r-'+Date.now().toString(36),{txt,time});return}
+  if(b.dataset.redo){const [id,v]=b.dataset.redo.split('|'),cur=S.e[id];if(cur){save('e-'+id,{...cur,redone:'Sim',right:v});toast(v==='Sim'?'Boa! Questão dominada.':'Anotado — continua no caderno.')}return}
+  if(b.dataset.exp!==undefined){const all={cfg:S.cfg};for(const k of ['t','w','x','e','p','h','f','sf','r'])for(const [id,v] of Object.entries(S[k]))all[k+'-'+id]=v;navigator.clipboard.writeText(JSON.stringify(all)).then(()=>toast('Dados copiados.'),()=>{$('#imp').value=JSON.stringify(all);toast('Não deu para copiar: os dados estão na caixa abaixo.')});return}
+  if(b.dataset.imp!==undefined){let o;try{o=JSON.parse($('#imp').value)}catch{toast('Texto inválido.');return}if(!o||typeof o!=='object'){toast('Texto inválido.');return}if(!ready){toast('Ainda carregando.');return}const ok=/^(cfg|(t|w|x|e|p|h|f|sf|r)-[A-Za-z0-9_.:~@+-]+)$/;let c=0;for(const [id,v] of Object.entries(o))if(ok.test(id)&&v&&typeof v==='object'){save(id,v);c++}toast(c+' registros restaurados.');return}
+});
+main.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.t!=null){const i=+d.dataset.t;d.open?openT.add(i):openT.delete(i)}},true);
+document.querySelector('header').addEventListener('click',e=>{const b=e.target.closest('[data-pomo]');if(b)pomoAct(b.dataset.pomo)});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-pomo]');if(b)pomoAct(b.dataset.pomo)});
+main.addEventListener('keydown',e=>{
+  const el=e.target;if(!el.classList||!el.classList.contains('cell'))return;
+  let d=0;if(e.key==='Enter'||e.key==='ArrowDown')d=1;else if(e.key==='ArrowUp')d=-1;else return;
+  if(el.type==='date'&&e.key!=='Enter')return;
+  const all=[...main.querySelectorAll(`.cell[data-col="${el.dataset.col}"]`)],i=all.indexOf(el),nx=all[i+d];
+  if(nx){e.preventDefault();el.dispatchEvent(new Event('change',{bubbles:true}));nx.focus();nx.select&&nx.select()}
+  else if(e.key==='Enter'){e.preventDefault();el.blur()}
+});
+function patchCalc(){const els=main.querySelectorAll('[data-pc]');if(!els.length)return;const C=calc(),by={};C.rows.forEach(r=>by[r.i]=r);els.forEach(e=>{const [i,k]=e.dataset.pc.split(':'),r=by[i];if(!r)return;if(k==='pt')e.textContent=pc(r.q?r.a/r.q:null);if(k==='pct')e.textContent=pc(r.pct);if(k==='sit')e.innerHTML=r.sit?sitPill(r.sit):''})}
+addEventListener('hashchange',()=>{pending=false;render();scrollTo(0,0)});
+/* ---------- pomodoro ---------- */
+const PK='estudo2027-pomo';
+let P={mode:'f',end:null,left:null,cyc:0,task:''};
+try{const x=JSON.parse(localStorage.getItem(PK)||'null');if(x&&typeof x==='object')P={...P,...x}}catch{}
+const savePomo=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch{}};
+const pdur=m=>(m==='f'?n(S.cfg.pf)||25:m==='l'?n(S.cfg.pl)||15:n(S.cfg.pb)||5)*60000;
+const prem=()=>P.end?Math.max(0,P.end-Date.now()):(P.left??pdur(P.mode));
+let actx=null;
+function beep(k=3){try{if(!actx)return;const t0=actx.currentTime;for(let i=0;i<k;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=i%2?660:880;g.gain.setValueAtTime(.0001,t0+i*.35);g.gain.exponentialRampToValueAtTime(.25,t0+i*.35+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+i*.35+.3);o.connect(g).connect(actx.destination);o.start(t0+i*.35);o.stop(t0+i*.35+.32)}}catch{}}
+function audioOn(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch{}}
+function pomoFinish(auto){
+  if(P.mode==='f'){
+    if(auto&&S.cfg.pa!=='Não'&&ready){const t=T[+P.task],mins=Math.round(pdur('f')/60000);save('h-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),{date:iso(today()),h:0,m:mins,obs:'Pomodoro'+(P.task!==''&&t?' · '+t.disc+' · '+t.ass:'')})}
+    P.cyc++;P.mode=P.cyc%4===0?'l':'b';if(auto)toast('Foco concluído! Hora da pausa.');
+  }else{P.mode='f';if(auto)toast('Pausa encerrada. Bora para o próximo foco!')}
+  P.end=null;P.left=null;savePomo();if(auto)beep();
+  if(auto&&S.cfg.pauto==='Sim'){P.end=Date.now()+pdur(P.mode);savePomo()}
+  pomoUI();
+}
+const MODE={f:'Foco',b:'Pausa curta',l:'Pausa longa'};
+function pomoUI(){
+  const r=prem(),m=Math.floor(r/60000),s=Math.floor(r%60000/1000),txt=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'),run=!!P.end;
+  document.querySelectorAll('[data-pt]').forEach(e=>e.textContent=txt);
+  document.querySelectorAll('[data-pm]').forEach(e=>e.textContent=MODE[P.mode]+(run?'':P.left!=null?' · pausado':''));
+  document.querySelectorAll('[data-pbtn]').forEach(e=>e.textContent=run?'Pausar':P.left!=null?'Continuar':'Iniciar');
+  document.querySelectorAll('[data-pbar]').forEach(e=>e.style.width=(100-r/pdur(P.mode)*100).toFixed(1)+'%');
+  document.querySelectorAll('.pomo-card,#pomo').forEach(e=>{e.dataset.mode=P.mode;e.classList.toggle('run',run)});
+  document.title=run?txt+' · '+MODE[P.mode]:'Planilha de Estudo 2027';
+}
+function pomoAct(a){
+  audioOn();
+  if(a==='toggle'){if(P.end){P.left=prem();P.end=null}else{P.end=Date.now()+prem();P.left=null}}
+  if(a==='skip')return pomoFinish(false);
+  if(a==='reset'){P.end=null;P.left=null}
+  savePomo();pomoUI();
+}
+/* ---------- lembretes ---------- */
+let alerted=new Set();
+function checkRem(){
+  const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),t=iso(today());
+  for(const [id,r] of Object.entries(S.r)){const key=t+id;if(r.done!==t&&r.time&&r.time<=hm&&!alerted.has(key)){alerted.add(key);if(ready){toast('Lembrete: '+r.txt,8000);beep(2);if(view()==='hoje'&&!pending)render()}}}
+}
+setInterval(()=>{if(P.end&&Date.now()>=P.end)pomoFinish(true);pomoUI()},1000);
+setInterval(checkRem,20000);
+
+render();pomoUI();
+
+/* ---------- armazenamento ---------- */
+const LK='estudo2027-dados';
+function useLocal(msg){
+  let m={};try{m=JSON.parse(localStorage.getItem(LK)||'{}')}catch{}
+  S=fresh();for(const [id,v] of Object.entries(m))put(id,v);
+  backend={kind:'local',write:async(id,v)=>{try{const x=JSON.parse(localStorage.getItem(LK)||'{}');if(v)x[id]=v;else delete x[id];localStorage.setItem(LK,JSON.stringify(x))}catch{throw{code:'local'}}}};
+  ready=true;$('#sync').textContent=msg;render();
+}
+(async()=>{
+  let db=null,uid=null;
+  try{if(window.claude&&claude.use){db=await claude.use('db');const u=await claude.use('user');uid=u?await u.id():null}}catch{}
+  if(!db||!uid){useLocal('Salvo neste navegador');return}
+  const col=db.collection('data/users/'+uid);
+  const w1=async(id,v)=>v?col.doc(id).set(v):col.doc(id).delete();
+  backend={kind:'db',write:async(id,v)=>{try{await w1(id,v)}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,600+Math.random()*900));return w1(id,v)}throw e}}};
+  const tm=setTimeout(()=>{$('#sync').textContent=ready?'Sem conexão — dados podem estar desatualizados':'Ainda não foi possível carregar seus dados'},10000);
+  col.onSnapshot(snap=>{
+    S=fresh();for(const d of snap.docs)put(d.id,d.data());
+    if(!snap.metadata.fromCache){ready=true;clearTimeout(tm);$('#sync').textContent='Salvo na sua conta'}
+    render();
+  },err=>{clearTimeout(tm);if(!ready)useLocal('Salvo neste navegador');else $('#sync').textContent='Sincronização interrompida — recarregue a página'});
+})();
+}
+</script>
+</body>
+</html>
